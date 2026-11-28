@@ -140,8 +140,8 @@ The ABI baseline is **Windows 10 x64 22H2 build 19045**. An ABI change requires 
 
 Platform pins record actual, observed full NT/X commit IDs. The initial observed baseline is:
 
-- Spotlight NT: `26b3b0bfbd0ddd497ade9913443f0e4d6f1059fd`
-- Spotlight X: `50f04f60095e2fa0b4b726b5988dc868cef6d552`
+- Spotlight NT: `18c0181378f270170df6fc8f5ea1b5bfeed98fe4`
+- Spotlight X: `01edbdf61702deb00dd2331b056aeecf5c4932b6`
 
 These values are checked-out HEADs observed on 2026-11-28, not proof of app
 compatibility. Never invent a hash or copy a stale hash without verifying it.
