@@ -1,0 +1,57 @@
+# Generated PE/Windows artifacts: never tracked
+*.exe
+*.dll
+*.sys
+*.mui
+*.efi
+*.pdb
+*.obj
+*.lib
+*.exp
+*.ilk
+*.idb
+*.iso
+*.img
+*.hiv
+
+# App-local and repository build outputs
+build/
+out/
+dist/
+apps/*/build/
+apps/*/out/
+apps/*/dist/
+
+# Upstream source/archive caches (tracked source belongs in src/)
+upstream/
+apps/*/upstream/
+.cache/
+cache/
+*.tmp
+*.temp
+*.log
+
+# Downloaded archives and vendor payloads
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+*.tar.xz
+*.tar.bz2
+
+# Fonts and other redistributable payloads are not source
+*.ttf
+*.otf
+*.woff
+*.woff2
+
+# V/toolchain local state
+.vtmp/
+.vscode/
+.idea/
+
+# Host operating-system clutter
+Thumbs.db
+Desktop.ini
+.DS_Store
