@@ -71,8 +71,8 @@ The following values were read from the checked-out repository HEADs on 2026-11-
 
 | Platform | Commit pin | Evidence scope |
 |---|---|---|
-| Spotlight NT | `18c0181378f270170df6fc8f5ea1b5bfeed98fe4` | Observed HEAD only; no app integration claim |
-| Spotlight X | `01edbdf61702deb00dd2331b056aeecf5c4932b6` | Observed HEAD only; uncommitted worktree content is not included |
+| Spotlight NT | `f338a64b86afc50711d0cb93a35d56beecbb93d4` | Observed HEAD only; no app integration claim |
+| Spotlight X | `b3a13c7f57fb0d59c09a53c0a6d8e96befc630ca` | Observed HEAD only; uncommitted worktree content is not included |
 
 Rules:
 
