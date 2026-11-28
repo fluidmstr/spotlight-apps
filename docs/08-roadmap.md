@@ -7,7 +7,7 @@ a contract does not complete a phase.
 | Phase | Focus | Exit gate |
 |---|---|---|
 | P0 | Shared contracts and a `textrsx`/Findit slice | Text open/edit/save and Findit navigation pass automated and keyboard checks |
-| P1 | Settings, Task Manager, Terminal, Calculator, Snip; Firefox/VLC packaging feasibility | Five P1 acceptance tests pass; both compatibility studies reach evidence-backed decisions |
+| P1 | Settings, Task Manager, Rsxterm, Calculator, Snip; Firefox/VLC packaging feasibility | Five P1 acceptance tests pass; both compatibility studies reach evidence-backed decisions |
 | P2 | Media, archive, registry, disk, clock, and font tools | Every P2 first acceptance test and its safety checks pass |
 
 ## P0 — contracts and text/file slice
@@ -35,7 +35,7 @@ Implement and test, in order:
 
 1. `settingsrsx`: reversible settings with explicit Apply/Cancel semantics.
 2. `taskrsx`: process/thread snapshots and honest performance data.
-3. `termrsx`: child-process terminal emulation with documented key ownership.
+3. `rsxterm`: child-process terminal emulation, encoding gates and documented key ownership.
 4. `calcrsx`: keyboard arithmetic with locale-aware input and safe errors.
 5. `sniprsx`: deterministic region capture and clipboard/save output.
 

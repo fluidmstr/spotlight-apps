@@ -1,13 +1,15 @@
 # Build and release policy
 
 Status: draft · date: 2026-11-28 · owner: `release`, `qa`, and app maintainers
-Related documents: [`01-repository.md`](01-repository.md), [`02-app-contract.md`](02-app-contract.md), [`06-licensing.md`](06-licensing.md), [`../AGENTS.md`](../AGENTS.md)
+Related documents: [`01-repository.md`](01-repository.md),
+[`02-app-contract.md`](02-app-contract.md), [`06-licensing.md`](06-licensing.md),
+[`../AGENTS.md`](../AGENTS.md)
 
 ## 1. Current state
 
-This repository is a documentation bootstrap. There is no supported collection-wide build or run
-command, and no application is packaged or verified. The first implementation PR introduces a pinned,
-app-owned build entry point under `apps/<name>/src/` and documents it in that app's `app.md`.
+The repository has native console-first source for Findit and Textrsx plus planned contracts for
+the remaining catalog. `mk/build.vsh` builds host console binaries and runs their
+tests. No Spotlight X runtime package is verified yet.
 
 Do not invent a build command, download an unpinned upstream revision, or describe a host-side unit
 test as a Spotlight X runtime result.
@@ -38,15 +40,16 @@ runnable claim.
 - Keep native source in the app-relative `src/` directory (repository path `apps/<name>/src/`).
 - In `app.md`, `source` remains `src/`; `entry` is the app-relative generated executable such as
   `findit.exe`; `upstream` is a URL or `null`.
-- C/C++ is not a shortcut for native app logic. It is allowed only for upstream projects or necessary
-  upstream adapters with recorded provenance and license.
+- C/C++ is not a shortcut for native app logic. It is allowed only for upstream
+  projects or necessary upstream adapters with recorded provenance and license.
 - The app build must use pinned toolchain versions and document its host prerequisites.
 - Generated outputs go to ignored `build/` and `apps/<name>/<name>.exe`.
 
 ### Upstream apps
 
-- Prefer unmodified upstream source builds for Firefox and VLC. Keep adapters, source locks, patches,
-  and provenance in the app-relative `src/` tree; fetched upstream source stays in the ignored cache.
+- Prefer unmodified upstream source builds for Firefox and VLC. Keep adapters,
+  source locks, patches and provenance in the app-relative `src/` tree; fetched
+  upstream source stays in the ignored cache.
 - Firefox source and official executable distributions are MPL-2.0, with separate Mozilla trademark
   rules. Preserve the exact upstream revision and source availability information.
 - VLC's upstream `COPYING` identifies the application as **GPL-2.0**. Do not label it
@@ -82,8 +85,9 @@ For each build, record:
 - expected and observed logs, output, and exit codes;
 - known unsupported APIs/features and negative-control evidence.
 
-A host build or unit test may support `bootstrap` or `partial`; it does not establish `ready`. Status
-advances follow [`02-app-contract.md`](02-app-contract.md). Missing platform capabilities produce
+A host build or unit test may support `bootstrap` or `partial`; it does not
+establish `ready`. Status advances follow
+[`02-app-contract.md`](02-app-contract.md). Missing platform capabilities produce
 `blocked` or an honest error, never a success stub.
 
 ## 6. Release gates
@@ -91,8 +95,8 @@ advances follow [`02-app-contract.md`](02-app-contract.md). Missing platform cap
 A release is blocked until all applicable checks pass:
 
 - [ ] `VERSION` has the reviewed release value and no `-dev` suffix.
-- [ ] Every included app has a valid `app.md`; no `planned`, `partial`, or unresolved `blocked` app is
-      presented as ready.
+- [ ] Every included app has a valid `app.md`; no `planned`, `partial`, or
+      unresolved `blocked` app is presented as ready.
 - [ ] NT/X pins are actual full commits and name the tested baseline.
 - [ ] The ABI is Windows 10 x64 22H2 build 19045, unless an accepted NT ADR changed it.
 - [ ] The app runs on the pinned X image and passes its acceptance scenarios.

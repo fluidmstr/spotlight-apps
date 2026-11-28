@@ -18,7 +18,7 @@ does not claim that source, binaries, packages or runtime acceptance exist.
 |---|---|---|
 | P1 | [Settingsrsx](settingsrsx/app.md) | Spotlight built-in settings control panel |
 | P1 | [Taskrsx](taskrsx/app.md) | Spotlight built-in process and performance viewer |
-| P1 | [Termrsx](termrsx/app.md) | Spotlight built-in terminal emulator, not a shell |
+| P1 | [Rsxterm](rsxterm/app.md) | Spotlight built-in encoding-aware terminal emulator, not a shell |
 | P1 | [Calcrsx](calcrsx/app.md) | Spotlight built-in calculator |
 | P1 | [Sniprsx](sniprsx/app.md) | Spotlight built-in screenshot tool |
 | P2 | [Paintrsx](paintrsx/app.md) | Spotlight built-in simple raster editor |
@@ -32,5 +32,6 @@ does not claim that source, binaries, packages or runtime acceptance exist.
 
 The detailed comparison, shared dependencies and phased delivery plan are in
 [`../docs/03-core-apps.md`](../docs/03-core-apps.md),
-[`../docs/04-utility-apps.md`](../docs/04-utility-apps.md) and
-[`../docs/08-roadmap.md`](../docs/08-roadmap.md).
+[`../docs/04-utility-apps.md`](../docs/04-utility-apps.md),
+[`../docs/08-roadmap.md`](../docs/08-roadmap.md) and the full
+[`../CATALOG.md`](../CATALOG.md).

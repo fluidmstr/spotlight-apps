@@ -4,7 +4,7 @@
 
 **A source-first application collection for Spotlight X**
 
-[![Status: planned](https://img.shields.io/badge/status-planned-lightgrey)](docs/01-repository.md)
+[![Status: bootstrap](https://img.shields.io/badge/status-bootstrap-blue)](docs/01-repository.md)
 [![Documentation](https://img.shields.io/badge/docs-read%20the%20contracts-blue)](docs/README.md)
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](LICENSE)
 [![Language: V](https://img.shields.io/badge/language-V-5d87bf)](AGENTS.md#4-language-and-provenance)
@@ -17,15 +17,14 @@ Spotlight Apps is a **GPL-2.0-or-later** collection of native and upstream appli
 [Spotlight NT kernel](https://github.com/fluidmstr/spotlight-nt) and from the OS shell. Each app has a
 small, reviewable contract in `app.md`, reproducible provenance, and an explicit acceptance test.
 
-> **Current state:** documentation and planned app contracts only. No application implementation,
-> package, or runnable binary is included yet. Firefox and VLC are planned upstream candidates, not
-> compatibility claims. They cannot be advertised as running until the required Spotlight X loader,
-> Win32, network, GUI, and multimedia capabilities exist and are verified.
+> **Current state:** console-first Findit and Textrsx source/tests are in progress.
+> No Spotlight X runtime package is claimed. Firefox and VLC remain planned upstream candidates.
 
 ## Core app table
 
-All four apps are **planned**. P0/P1 describe delivery order, not readiness. Native apps use V;
-upstream apps are preferred unmodified.
+Findit and Textrsx are **bootstrap** console-first apps. Firefox and VLC are **planned**.
+P0/P1 describe delivery order, not readiness. Native apps use V; upstream apps
+are preferred unmodified.
 
 | Priority | App | Purpose and boundary | Delivery | License | Platform gate |
 |---|---|---|---|---|---|
@@ -39,7 +38,11 @@ optional third-party content-decryption modules to be downloaded; Spotlight Apps
 bundle them in the default image. Protected media that requires them is reported as unsupported.
 
 The utility catalog and phased plan are in [`docs/04-utility-apps.md`](docs/04-utility-apps.md) and
-[`docs/08-roadmap.md`](docs/08-roadmap.md).
+[`docs/08-roadmap.md`](docs/08-roadmap.md). The complete application, system-app, service and
+platform catalog is in [`CATALOG.md`](CATALOG.md). Rsxterm, encoding support, custom
+themes, Spotlight X
+(Windows 10 reference) and Spotlight Neo (macOS 14+ inspired) are planned in
+[`docs/09-rsxterm-and-themes.md`](docs/09-rsxterm-and-themes.md).
 
 ## Repository contract
 
@@ -60,11 +63,13 @@ spotlight-apps/
 └─ VERSION
 ```
 
-`apps/<name>/<name>.exe` is the canonical generated executable. The shorthand `/.exe` in a proposal or
+`apps/<name>/<name>.exe` is the canonical generated executable. The shorthand
+`/.exe` in a proposal or
 manifest means `/<name>.exe`; it is not a literal filename.
 
 `app.md` paths are app-relative: `entry` is a generated executable such as `findit.exe`, `source` is
-`src/`, and `upstream` is an upstream URL or `null`. App-local `build/` and `upstream/` directories are
+`src/`, and `upstream` is an upstream URL or `null`. App-local `build/` and
+`upstream/` directories are
 caches. Releases, rather than the Git repository, may carry compliant binaries with their source,
 notices, and provenance.
 
@@ -72,8 +77,8 @@ notices, and provenance.
 
 - Implementing or changing the Spotlight NT kernel, ABI, or OS shell.
 - Shipping Microsoft binaries, leaked sources, fonts, hives, ISOs, or binary patches.
-- Making Firefox, VLC, or any other app appear runnable before the platform prerequisites are proven.
-- Re-licensing upstream code under the collection license or inventing an upstream “or later” grant.
+- Making Firefox, VLC or another app appear runnable before its platform gates pass.
+- Re-licensing upstream code or inventing an upstream "or later" grant.
 - Bundling Widevine or proprietary DRM in the default image.
 - Translating upstream C/C++ applications into V; native code is V, while upstream/adapters retain
   their original language and provenance.
@@ -83,9 +88,11 @@ notices, and provenance.
 
 1. **P0 — contracts and local-work slice:** validate all app contracts, then implement Textrsx and
    Findit text/file workflows with safe save, navigation, and association behavior.
-2. **P1 — utilities and upstream feasibility:** deliver Settings, Task, Term, Calc, and Snip; produce
+2. **P1 — utilities and upstream feasibility:** deliver Settings, Task, Rsxterm,
+   Calc and Snip; produce
    evidence-backed Firefox/VLC packaging decisions without implying runtime support.
-3. **P2 — broader utilities:** add media, archive, registry, disk, clock, and font tools behind the
+3. **P2 — broader utilities:** add media, archive, registry, disk, clock and font
+   tools behind the
    same safety and acceptance gates.
 4. **Release readiness:** record actual NT/X pins and produce compliant binary/source bundles,
    notices, SBOMs, hashes, and reproducibility evidence.
@@ -99,7 +106,13 @@ There are no date-based promises. A blocked platform capability keeps the affect
 ```bash
 git clone https://github.com/fluidmstr/spotlight-apps.git
 cd spotlight-apps
+
+v run mk/build.vsh -- all
+v run mk/build.vsh -- test-apps
 ```
+
+Binaries are written to ignored `build/bin/`. Running `build/bin/findit.exe` opens the
+interactive console; commands are entered directly without a `findit` prefix.
 
 1. Read [`AGENTS.md`](AGENTS.md), especially the subagent budget, legal rules, and role boundaries.
 2. Read the [app contract](docs/02-app-contract.md) and [licensing policy](docs/06-licensing.md).
@@ -107,8 +120,8 @@ cd spotlight-apps
    test.
 4. Use the [PR template](.github/PULL_REQUEST_TEMPLATE.md) for the first source or documentation PR.
 
-There is intentionally **no supported build command yet**. The first app implementation PR introduces
-its own pinned build entry point under `src/`; generated executables remain untracked.
+Native console builds use `mk/build.vsh`. The first Spotlight X integration PR must add the
+platform adapter and runtime acceptance scenario; a host binary alone is not `ready`.
 
 ## Version, pins, and links
 

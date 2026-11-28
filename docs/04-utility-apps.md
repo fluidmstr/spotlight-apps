@@ -9,7 +9,7 @@ baseline; any future imported code must record its provenance and license.
 |---|---|---|---|---|
 | `settingsrsx` | Settings | Control panel | P1 | [app.md](../apps/settingsrsx/app.md) |
 | `taskrsx` | Task Manager | Process, thread, and performance viewer | P1 | [app.md](../apps/taskrsx/app.md) |
-| `termrsx` | Terminal | Terminal emulator, not a shell | P1 | [app.md](../apps/termrsx/app.md) |
+| `rsxterm` | Rsxterm | Encoding-aware macOS Terminal-inspired terminal emulator, not a shell | P1 | [app.md](../apps/rsxterm/app.md) |
 | `calcrsx` | Calculator | Calculator | P1 | [app.md](../apps/calcrsx/app.md) |
 | `sniprsx` | Snip | Screenshot capture | P1 | [app.md](../apps/sniprsx/app.md) |
 | `paintrsx` | Paint | Simple raster editor | P2 | [app.md](../apps/paintrsx/app.md) |
@@ -23,7 +23,7 @@ baseline; any future imported code must record its provenance and license.
 
 ## Delivery sequence
 
-**P1** establishes the useful daily slice: Settings, Task Manager, Terminal,
+**P1** establishes the useful daily slice: Settings, Task Manager, Rsxterm,
 Calculator, and Snip. Each application has one measurable first acceptance test in
 its `app.md`.
 
@@ -42,7 +42,7 @@ or disabled capability, never simulated data.
 - `regeditrsx` is read-only until hive loading and security support are demonstrated.
 - `diskrsx` remains read-only and never partitions, formats, or writes volumes.
 - `archiversx` must reject unsafe paths and overwrite collisions before extraction.
-- Terminal key handling belongs to `termrsx`; global shortcuts must not steal its
+- Terminal key handling belongs to `rsxterm`; global shortcuts must not steal its
   documented control sequences.
 - No application may report success before the backing operation confirms it.
 

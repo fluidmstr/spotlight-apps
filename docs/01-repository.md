@@ -55,7 +55,7 @@ All catalog entries are `planned`; no implementation or runtime result is implie
 
 - Core: [`findit`](../apps/findit/app.md), [`textrsx`](../apps/textrsx/app.md),
   [`firefox`](../apps/firefox/app.md), [`vlc`](../apps/vlc/app.md).
-- Utilities: `settingsrsx`, `taskrsx`, `termrsx`, `calcrsx`, `sniprsx`, `paintrsx`, `archiversx`,
+- Utilities: `settingsrsx`, `taskrsx`, `rsxterm`, `calcrsx`, `sniprsx`, `paintrsx`, `archiversx`,
   `viewrsx`, `charmaprsx`, `regeditrsx`, `diskrsx`, `clockrsx`, and `fontviewrsx`.
 
 See [`03-core-apps.md`](03-core-apps.md) and [`04-utility-apps.md`](04-utility-apps.md) for product

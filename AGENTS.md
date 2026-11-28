@@ -1,7 +1,10 @@
 # AGENTS.md — Spotlight Apps
 
 Status: draft · date: 2026-11-28 · owner: architect (`arch`, coordination) and app maintainers
-Related documents: [`README.md`](README.md), [`docs/README.md`](docs/README.md), [`docs/02-app-contract.md`](docs/02-app-contract.md), [`docs/05-build-release.md`](docs/05-build-release.md), [`docs/06-licensing.md`](docs/06-licensing.md)
+Related documents: [`README.md`](README.md), [`docs/README.md`](docs/README.md),
+[`docs/02-app-contract.md`](docs/02-app-contract.md),
+[`docs/05-build-release.md`](docs/05-build-release.md),
+[`docs/06-licensing.md`](docs/06-licensing.md)
 
 > Rules for everyone who changes this repository: humans and AI agents.
 > This is the application collection for Spotlight X, not the kernel and not the OS shell.
@@ -12,8 +15,8 @@ Related documents: [`README.md`](README.md), [`docs/README.md`](docs/README.md),
 Keep at most 3 active subagents at once. When 3 are active, wait for at least one to complete or be
 cancelled before spawning another. Rate limits are not a reason to bypass this budget.**
 
-A completed slot does not reset the per-session total. Keep parallel work inside these limits even when
-a task is urgent or a provider is throttled.
+A completed slot does not reset the per-session total. Keep parallel work inside
+these limits even when a task is urgent or a provider is throttled.
 
 ## 0. Scope and boundaries
 
@@ -70,8 +73,9 @@ The body must contain, in this order:
 5. the first acceptance test.
 
 Allowed statuses are exactly `planned`, `bootstrap`, `partial`, `ready`, and `blocked`. Do not use
-`ready` because an app merely starts. See [`docs/02-app-contract.md`](docs/02-app-contract.md) for the
-schema, examples, and status exit criteria.
+`ready` because an app merely starts. See
+[`docs/02-app-contract.md`](docs/02-app-contract.md) for the schema, examples,
+and status exit criteria.
 
 ## 3. Hard prohibitions
 
@@ -112,8 +116,8 @@ An adapter without provenance is not reviewable.
 - Firefox is distributed under MPL-2.0. Preserve Mozilla source availability/offer and trademark
   requirements; changed builds must not be presented as official Firefox.
 - VLC's upstream `COPYING` identifies the application as **GPL-2.0**. Do not assume a later-version
-  grant. Included libraries and modules keep their own licenses, commonly LGPL; provide corresponding
-  source and relinking materials where required.
+  grant. Included libraries and modules keep their own licenses, commonly LGPL;
+  provide corresponding source and relinking materials where required.
 - A fork requires an ADR, a patch journal, and an explicit upstream revision. No silent submodule or
   cache edits.
 - Aggregation in this collection does not relicense upstream software.
@@ -139,8 +143,9 @@ Platform pins record actual, observed full NT/X commit IDs. The initial observed
 - Spotlight NT: `290a0746fbb300dc3b5dd2704b93af5defb83c8c`
 - Spotlight X: `19296b3a69740ce97e8bae60c906e9e683017a5b`
 
-These values are checked-out HEADs observed on 2026-11-28, not proof of app compatibility. Never invent
-a hash or copy a stale hash without verifying it. Update pins in a focused change with test evidence.
+These values are checked-out HEADs observed on 2026-11-28, not proof of app
+compatibility. Never invent a hash or copy a stale hash without verifying it.
+Update pins in a focused change with test evidence.
 
 ## 7. Testing and status honesty
 
@@ -168,8 +173,8 @@ Microsoft or proprietary DRM components. Before release:
 5. verify reproducibility and signing policy;
 6. remove `-dev` only in a reviewed release change.
 
-See [`docs/05-build-release.md`](docs/05-build-release.md). A documentation notice is not a substitute
-for source that a license requires.
+See [`docs/05-build-release.md`](docs/05-build-release.md). A documentation notice
+is not a substitute for source that a license requires.
 
 ## 9. Roles and boundaries
 
@@ -187,8 +192,8 @@ changes. A role may not exceed its boundary merely because no one else is availa
 
 ## 10. Workflow, review, and handoff
 
-- One topic per PR; no more than 600 lines of meaningful change unless reviewers approve a documented
-  exception.
+- One topic per PR; no more than 600 lines of meaningful change unless reviewers
+  approve a documented exception.
 - Keep commits focused; use the project's conventional types and scopes.
 - Include goal, verification, risks, and what is not done.
 - Include DCO sign-off.
@@ -220,6 +225,15 @@ Stop and ask when:
 
 ## 12. Current commands
 
-There is no supported build or run command in this documentation-only bootstrap. Do not invent one.
-The first implementation PR adds an app-owned, pinned entry point under `src/` and documents it in
-that app's `app.md` and this repository's build policy.
+```bash
+v run mk/build.vsh -- findit       # host Findit console binary
+v run mk/build.vsh -- textrsx      # host nano-like Textrsx console binary
+v run mk/build.vsh -- test-findit
+v run mk/build.vsh -- test-textrsx
+v run mk/build.vsh -- test-apps
+v run mk/build.vsh -- fmt
+v run mk/build.vsh -- all
+```
+
+Generated binaries stay under ignored `build/bin/`. Host console builds are
+`bootstrap`/`partial` evidence only; they are not Spotlight X runtime acceptance.

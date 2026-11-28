@@ -1,7 +1,8 @@
 # Spotlight Apps documentation
 
 Status: draft (documentation bootstrap) · date: 2026-11-28 · owner: `arch` and `apps-docs`
-Related documents: [`../README.md`](../README.md), [`../AGENTS.md`](../AGENTS.md), [`../NOTICE.md`](../NOTICE.md)
+Related documents: [`../README.md`](../README.md), [`../AGENTS.md`](../AGENTS.md),
+[`../NOTICE.md`](../NOTICE.md)
 
 This directory defines the application collection's repository, contract, product, build, release,
 licensing, UX, and roadmap rules. Documentation is English. Application readiness is expressed with
@@ -9,9 +10,9 @@ licensing, UX, and roadmap rules. Documentation is English. Application readines
 
 ## Current state
 
-The repository has planned application contracts and documentation, but no application implementation,
-package, or verified runtime result. Findit, Textrsx, Firefox, VLC, and the utility catalog are all
-`planned`. A contract is not evidence that an app runs.
+The repository has planned contracts plus console-first Findit and Textrsx work. Host
+source/tests do not establish Spotlight X runtime acceptance. Firefox, VLC and the
+remaining utility catalog are still planned.
 
 No Firefox or VLC compatibility claim is made before Spotlight X has the required Win32/PE, network,
 GUI, and multimedia support and the application passes its reproducible acceptance scenario.
@@ -28,6 +29,8 @@ GUI, and multimedia support and the application passes its reproducible acceptan
 | [`06-licensing.md`](06-licensing.md) | Collection license, upstream MPL/GPL/LGPL duties, forks, notices, and trademarks |
 | [`07-ux.md`](07-ux.md) | Shared navigation, keyboard, error, accessibility, and localization rules |
 | [`08-roadmap.md`](08-roadmap.md) | P0/P1/P2 deliverables and platform dependency gates |
+| [`09-rsxterm-and-themes.md`](09-rsxterm-and-themes.md) | Rsxterm, encoding/VT gates, theme tokens, Spotlight X/Neo and custom DE plan |
+| [`../CATALOG.md`](../CATALOG.md) | Full app, system-app, service, platform and exclusion catalog |
 
 ## App contracts
 
@@ -35,9 +38,10 @@ Each application lives at `apps/<name>/app.md`. Its generated executable is
 `apps/<name>/<name>.exe` and is ignored by Git. The shorthand `/.exe` means `/<name>.exe`.
 
 Before implementation or a status advance, the owner must validate the file against
-[`02-app-contract.md`](02-app-contract.md). In particular, the frontmatter keys are `id`, `name`, `kind`,
-`status`, `entry`, `source`, `license`, `delivery`, and `upstream`. Paths are app-relative: `entry` is a
-generated executable such as `findit.exe`, `source` is `src/`, and `upstream` is a URL or `null`. The
+[`02-app-contract.md`](02-app-contract.md). In particular, the frontmatter keys are
+`id`, `name`, `kind`, `status`, `entry`, `source`, `license`, `delivery`, and `upstream`.
+Paths are app-relative: `entry` is a generated executable such as `findit.exe`,
+`source` is `src/`, and `upstream` is a URL or `null`.
 body includes a one-line declaration, purpose, non-goals, dependencies, and first acceptance test.
 
 ## Contribution path
@@ -46,8 +50,9 @@ body includes a one-line declaration, purpose, non-goals, dependencies, and firs
 2. Open an app proposal using
    [`.github/ISSUE_TEMPLATE/app-proposal.md`](../.github/ISSUE_TEMPLATE/app-proposal.md).
 3. Review the relevant product and licensing documents.
-4. Submit one focused PR with the [`PR template`](../.github/PULL_REQUEST_TEMPLATE.md), test evidence,
-   and DCO sign-off.
+4. Submit one focused PR with the
+   [`PR template`](../.github/PULL_REQUEST_TEMPLATE.md), test evidence and DCO sign-off.
 
-There is no supported build command yet. The first implementation PR introduces a pinned app-owned
-build entry point under `src/`; this documentation does not invent one.
+Use `v run mk/build.vsh -- all` for host console builds and
+`v run mk/build.vsh -- test-apps` for tests. Spotlight X adapters and runtime acceptance remain
+separate work.
