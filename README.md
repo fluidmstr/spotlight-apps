@@ -130,8 +130,8 @@ development version is `26.1.4280.0.1-dev`. The ABI target is **Windows 10 x64 2
 
 Initial observed platform pins, read from repository HEADs on 2026-11-28:
 
-- Spotlight NT: `290a0746fbb300dc3b5dd2704b93af5defb83c8c`
-- Spotlight X: `19296b3a69740ce97e8bae60c906e9e683017a5b`
+- Spotlight NT: `537ce32ec8162c9cd1e2a4041d38aa5c514eea97`
+- Spotlight X: `50f04f60095e2fa0b4b726b5988dc868cef6d552`
 
 These pins identify observed code baselines, not verified app compatibility. Upstream Firefox/VLC
 revisions remain unselected while the apps are `planned`.
