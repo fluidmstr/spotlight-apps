@@ -62,7 +62,7 @@ source and compatibility targets; no endorsement is implied.
 
 - Collection version: `26.1.4280.0.1-dev`
 - ABI target: Windows 10 x64 22H2 build 19045
-- Spotlight NT commit pin: `537ce32ec8162c9cd1e2a4041d38aa5c514eea97`
+- Spotlight NT commit pin: `26b3b0bfbd0ddd497ade9913443f0e4d6f1059fd`
 - Spotlight X commit pin: `50f04f60095e2fa0b4b726b5988dc868cef6d552`
 
 Pins are checked-out HEADs observed on 2026-11-28, not proof of application compatibility. Future pin
