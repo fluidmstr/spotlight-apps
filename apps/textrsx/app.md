@@ -2,7 +2,7 @@
 id: textrsx
 name: Textrsx
 kind: text-editor
-status: planned
+status: bootstrap
 entry: textrsx.exe
 source: src/
 license: GPL-2.0-or-later
@@ -12,44 +12,74 @@ upstream: null
 
 # Textrsx
 
-A Notepad-class plain-text writer for `.txt` and `.md`, not an IDE.
+A clean-room, nano-like plain-text console editor for `.txt` and `.md`, not an IDE.
 
 Owner: `apps` · Updated: 2026-11-28
 
 ## Purpose
 
-Provide Open, Save, and Save As with a modified-state prompt and automatic
-`.md`/`.txt` handling through the shared X file-association service.
+Provide an optional-path Unicode editor with save, modified-state confirmation, line cut/paste,
+search, replacement, and nano-like header/status/help lines. Ordinary saves preserve a detected
+UTF-8 or UTF-16LE BOM, each existing LF/CRLF/CR terminator, mixed line endings, and the presence or
+absence of a final newline. Unsupported extensions fail before any content is written.
 
-Support UTF-8 with optional BOM and UTF-16LE with BOM. New files default to
-UTF-8 without BOM; reopening preserves a detected BOM. Support CRLF and LF;
-Save As may convert line endings explicitly, while an ordinary save does not
-silently normalize existing bytes. Find/replace includes match count,
-case-sensitive matching, and next/previous navigation. Optional word wrap and a
-status bar show path, encoding, line-ending mode, modified state, and line/column.
-Unsupported extensions are reported without changing content.
+The implementation is independently written. No GNU nano source, binaries, or other editor code is
+vendored.
 
 ## Non-goals
 
-No IDE, syntax highlighting, Markdown preview, plugins, projects, debugging,
-rich text, or document formatting.
+No IDE, syntax highlighting, Markdown preview, plugins, projects, debugging, rich text, document
+formatting, undo history, or windowed GUI in this bootstrap.
 
 ## Dependencies
 
-- Spotlight X Win32/GUI text rendering, Unicode fonts, keyboard focus, clipboard,
-  shared Open/Save dialogs, and accessibility behavior.
-- File read/write/flush with byte-preserving encoding and newline handling.
-- Shared `.md`/`.txt` file associations and [shared UX](../../docs/07-ux.md)
-  cancellation and honest-error rules.
+- V 0.5.2 and its unmodified MIT-licensed standard library, including `readline`, `os`, `term`, and
+  `encoding.utf8` for host console and file access.
+- Host file read/write support with byte-oriented I/O.
+- Future Spotlight X Win32/GUI text rendering, Unicode fonts, keyboard focus, clipboard, shared
+  Open/Save dialogs, accessibility, and `.md`/`.txt` file associations remain integration gaps.
 
 ## First acceptance test
 
-Use a fixed X test image recording collection/app version
-`26.1.4280.0.1-dev`, the observed full NT/X commit pins, and ABI `19045`; unset
-pins block the test. For both `.txt` and `.md`, create a Unicode fixture, edit
-it, save, close, and reopen it. Exercise UTF-8 without BOM and UTF-16LE with BOM,
-each with CRLF and LF. Compare every saved byte against fixed expected fixtures,
-including BOM, line endings, final newline, and inserted text. Encoding or
-line-ending conversion passes only when explicitly selected in Save As. The test
-exits `0` only when all comparisons pass and logs each encoding/newline case; it
-fails if Textrsx or byte-preserving file I/O is absent.
+Use app/collection version `26.1.4280.0.1-dev` and V 0.5.2 on the Windows host. From the repository
+root, run:
+
+```text
+v fmt -verify apps/textrsx
+v test apps/textrsx/src
+v -o apps/textrsx/build/textrsx.exe apps/textrsx/src
+```
+
+All three commands must exit `0`; the test summary must report four passing test files. The tests
+cover UTF-8 with and without BOM, BOM-marked UTF-16LE including surrogate pairs, LF/CRLF/mixed
+endings, final-newline preservation, Unicode editing, cut/paste, search/replace, modified-state
+confirmation, fallback commands, and unsupported-extension rejection. Removing the codec, editor,
+or extension guard must fail the corresponding test. `build/` is ignored and is not a release
+artifact.
+
+The X acceptance image remains gated on the repository's observed NT/X pins and ABI `19045`; this
+host test does not claim X compatibility.
+
+## Console track
+
+- `textrsx [file.txt|file.md]` opens an existing file or a new named document. With no path, it
+  starts an unnamed UTF-8 document without BOM.
+- `Ctrl+O` saves, prompting for a path when needed. `Ctrl+X` exits and asks yes/no/cancel when the
+  buffer is modified. Save As currently changes the path; explicit encoding/newline conversion is
+  not implemented.
+- Arrow keys, Home/End, Backspace, Delete, Enter, and Tab edit by Unicode rune. `Ctrl+K` cuts the
+  current line and `Ctrl+U` pastes it at a line boundary.
+- `Ctrl+W` performs case-sensitive forward search with wrapping. `Ctrl+\` asks for search and
+  replacement text, then replaces all matches on single lines. The fallback also provides
+  `:previous TEXT`.
+- `--line`, redirected stdin, or unavailable raw input selects a line-oriented fallback. Plain text
+  inserts; `:set`, `:newline`, `:save`, `:saveas`, `:search`, `:replace`, and `:quit` use the same
+  core editor operations. Run `textrsx --help` for the full command list.
+
+## GUI/X integration gaps
+
+There is no Spotlight X window, shared file dialog, file-association launch, system clipboard,
+Unicode font integration, accessibility behavior, or word wrap. Save As conversion controls and
+GUI next/previous search navigation are also absent. The raw console path builds on the host but
+still needs interactive terminal validation across Windows Console, ConPTY, and ANSI terminals.
+No fixed X image has exercised this app, so status remains `bootstrap`.

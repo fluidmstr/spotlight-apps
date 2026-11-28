@@ -2,7 +2,7 @@
 id: findit
 name: Findit
 kind: file-manager
-status: planned
+status: bootstrap
 entry: findit.exe
 source: src/
 license: GPL-2.0-or-later
@@ -12,7 +12,8 @@ upstream: null
 
 # Findit
 
-A Finder-inspired local file explorer for Spotlight X, not a system shell.
+A Finder-inspired local file explorer for Spotlight X, starting with a working
+console core and not a system shell.
 
 Owner: `apps` · Updated: 2026-11-28
 
@@ -21,6 +22,12 @@ Owner: `apps` · Updated: 2026-11-28
 Provide Windows-compatible local file workflows with a macOS Finder-inspired
 layout: sidebar, tabs, breadcrumb and editable path bar, list/icon views,
 selection, sorting, and name search within the current folder or subtree.
+
+The console-first implementation is functional on the host. Running `findit`
+opens an interactive prompt where commands are entered directly: `pwd`, `ls`,
+`cd`, `cp`, `mv`, `rm`, `mkdir`, `touch`, `cat`, `find`, `edit`, `help` and
+`exit`. There is no `findit ls` or `findit cd` prefix in interactive mode. The
+same command core supports one-shot CLI calls for scripts and tests.
 
 Cut/copy/paste operates on paths. Cut marks a move and leaves the source until
 paste succeeds. Paste never overwrites without explicit approval. Rename is
@@ -42,8 +49,9 @@ reboot, settings, services, device management, or OS ownership.
 
 ## Dependencies
 
+- Host console track: V standard library, terminal input and local filesystem.
 - Spotlight X Win32/GUI, keyboard focus, clipboard, shared file dialogs, and
-  accessibility behavior.
+  accessibility behavior for the GUI track.
 - A writable `X:` volume with directory enumeration, create/write/flush, rename,
   delete, collision, and access-error support.
 - Shared file associations and child-process launch for Textrsx.
@@ -60,3 +68,13 @@ copied bytes, the new name, removal from the source location, collision refusal,
 and the recycle/permanent-delete prompts. Close with exit code `0` and logs for
 the association launch and confirmed operations. Negative collision tests must
 leave existing bytes unchanged; no action may silently overwrite or remove data.
+
+## Current host evidence
+
+`v test apps/findit/src/core` passes command parsing, navigation/listing,
+byte-preserving copy, overwrite refusal, recursive copy/move collision,
+mkdir/touch/cat/remove, find and text association. `v -o build/findit.exe
+apps/findit/src/main.v` builds the console binary. This is host `bootstrap`
+evidence only; the Spotlight X GUI and runtime acceptance remain incomplete.
+Redirected launcher tests set `FINDIT_FORCE_LINE=1`; interactive terminals keep the
+raw nano-like Textrsx UI.
