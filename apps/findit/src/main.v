@@ -3,7 +3,8 @@ module main
 import os
 import core
 
-const version = '26.1.4280.0.1-dev'
+const version = $embed_file('@DIR/../VERSION').to_string().trim_space()
+const collection_version = $embed_file('@DIR/../../../VERSION').to_string().trim_space()
 
 fn editor_command() !string {
 	if configured := os.getenv_opt('TEXTRSX') {
@@ -131,8 +132,12 @@ fn main() {
 					exit(2)
 				}
 			}
+			'--version' {
+				println('Findit ${version} (collection ${collection_version})')
+				exit(0)
+			}
 			'--help', '-h' {
-				println('Usage: findit [--cwd PATH] [--yes] [--overwrite] [COMMAND ...]')
+				println('Usage: findit [--cwd PATH] [--yes] [--overwrite] [--version] [COMMAND ...]')
 				println('With no command, Findit opens its interactive console.')
 				println(core.execute('help', cwd, settings).output)
 				exit(0)

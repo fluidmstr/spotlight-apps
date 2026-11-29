@@ -2,7 +2,7 @@
 id: findit
 name: Findit
 kind: file-manager
-status: bootstrap
+status: partial
 entry: findit.exe
 source: src/
 license: GPL-2.0-or-later
@@ -12,10 +12,10 @@ upstream: null
 
 # Findit
 
-A Finder-inspired local file explorer for Spotlight X, starting with a working
-console core and not a system shell.
+A Finder-inspired local file explorer for Spotlight X and the Spotlight PE proof desktop,
+starting with a working host console core and not a system shell.
 
-Owner: `apps` · Updated: 2026-11-28
+Owner: `apps` · Updated: 2026-11-29 · App version: `0.1.0` (SemVer)
 
 ## Purpose
 
@@ -50,6 +50,8 @@ reboot, settings, services, device management, or OS ownership.
 ## Dependencies
 
 - Host console track: V standard library, terminal input and local filesystem.
+- Spotlight PE freestanding file/input adapters for the in-process desktop track; the host
+  filesystem core is not itself a bootable PE payload.
 - Spotlight X Win32/GUI, keyboard focus, clipboard, shared file dialogs, and
   accessibility behavior for the GUI track.
 - A writable `X:` volume with directory enumeration, create/write/flush, rename,
@@ -61,7 +63,7 @@ reboot, settings, services, device management, or OS ownership.
 ## First acceptance test
 
 Use a fixed X test image recording collection/app version
-`26.1.4280.0.1-dev`, the observed full NT/X commit pins, and ABI `19045`; unset
+`10.0.19045.1-dev`, the observed full NT/X/PE commit pins, and ABI `19045`; unset
 pins block the test. Browse `X:` and open fixture `.txt` and `.md` files in
 Textrsx. Under `X:\findit-fixture\`, copy, rename, and delete a fixture; verify
 copied bytes, the new name, removal from the source location, collision refusal,
@@ -73,8 +75,9 @@ leave existing bytes unchanged; no action may silently overwrite or remove data.
 
 `v test apps/findit/src/core` passes command parsing, navigation/listing,
 byte-preserving copy, overwrite refusal, recursive copy/move collision,
-mkdir/touch/cat/remove, find and text association. `v -o build/findit.exe
-apps/findit/src/main.v` builds the console binary. This is host `bootstrap`
-evidence only; the Spotlight X GUI and runtime acceptance remain incomplete.
+mkdir/touch/cat/remove, find and text association. `v run mk/build.vsh -- findit`
+builds `build/bin/findit.exe`. This is host `partial`
+evidence only; the Spotlight PE desktop integration, Spotlight X GUI, and runtime acceptance
+remain incomplete.
 Redirected launcher tests set `FINDIT_FORCE_LINE=1`; interactive terminals keep the
 raw nano-like Textrsx UI.

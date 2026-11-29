@@ -3,7 +3,10 @@ module main
 import os
 import term
 
-const usage = 'Usage: textrsx [--line] [file.txt|file.md]
+const version = $embed_file('@DIR/../VERSION').to_string().trim_space()
+const collection_version = $embed_file('@DIR/../../../VERSION').to_string().trim_space()
+
+const usage = 'Usage: textrsx [--line] [--version] [file.txt|file.md]
 
 Keys: ^O Save  ^X Exit  ^K Cut line  ^U Paste  ^W Search  Ctrl+\\ Replace
       Arrow keys, Home/End, Backspace, Delete, Enter, and Tab edit text.
@@ -29,6 +32,10 @@ fn run(args []string) int {
 		}
 		if options && arg in ['--help', '-h'] {
 			println(usage)
+			return 0
+		}
+		if options && arg == '--version' {
+			println('Textrsx ${version} (collection ${collection_version})')
 			return 0
 		}
 		if options && arg == '--line' {

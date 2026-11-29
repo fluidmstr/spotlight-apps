@@ -2,7 +2,7 @@
 id: textrsx
 name: Textrsx
 kind: text-editor
-status: bootstrap
+status: partial
 entry: textrsx.exe
 source: src/
 license: GPL-2.0-or-later
@@ -12,9 +12,10 @@ upstream: null
 
 # Textrsx
 
-A clean-room, nano-like plain-text console editor for `.txt` and `.md`, not an IDE.
+A clean-room, nano-like plain-text console editor for `.txt` and `.md` on the host and future
+Spotlight PE/X surfaces, not an IDE.
 
-Owner: `apps` · Updated: 2026-11-28
+Owner: `apps` · Updated: 2026-11-29 · App version: `0.1.0` (SemVer)
 
 ## Purpose
 
@@ -36,18 +37,20 @@ formatting, undo history, or windowed GUI in this bootstrap.
 - V 0.5.2 and its unmodified MIT-licensed standard library, including `readline`, `os`, `term`, and
   `encoding.utf8` for host console and file access.
 - Host file read/write support with byte-oriented I/O.
+- Future Spotlight PE freestanding file/input adapters and `sptdm` text surface; the host editor
+  binary is not itself a bootable PE payload.
 - Future Spotlight X Win32/GUI text rendering, Unicode fonts, keyboard focus, clipboard, shared
   Open/Save dialogs, accessibility, and `.md`/`.txt` file associations remain integration gaps.
 
 ## First acceptance test
 
-Use app/collection version `26.1.4280.0.1-dev` and V 0.5.2 on the Windows host. From the repository
+Use app version `0.1.0`, collection version `10.0.19045.1-dev`, and V 0.5.2 on the Windows host. From the repository
 root, run:
 
 ```text
 v fmt -verify apps/textrsx
 v test apps/textrsx/src
-v -o apps/textrsx/build/textrsx.exe apps/textrsx/src
+v -o build/bin/textrsx.exe apps/textrsx/src
 ```
 
 All three commands must exit `0`; the test summary must report four passing test files. The tests
@@ -82,4 +85,4 @@ There is no Spotlight X window, shared file dialog, file-association launch, sys
 Unicode font integration, accessibility behavior, or word wrap. Save As conversion controls and
 GUI next/previous search navigation are also absent. The raw console path builds on the host but
 still needs interactive terminal validation across Windows Console, ConPTY, and ANSI terminals.
-No fixed X image has exercised this app, so status remains `bootstrap`.
+No fixed PE or X image has exercised this app, so status remains `partial`.
