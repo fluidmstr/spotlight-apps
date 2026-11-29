@@ -38,7 +38,7 @@ gate.
 ## First acceptance test
 
 Use a fixed X test image and X platform version, recording collection/app version
-`26.1.4280.0.1-dev`, the observed full NT/X commit pins, and ABI `19045`;
+`10.0.19045.1-dev`, the observed full NT/X commit pins, and ABI `19045`;
 unset pins block the test.
 
 1. Open a seeded hive and enumerate a fixture key containing `REG_DWORD` and

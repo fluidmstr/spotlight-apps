@@ -47,7 +47,7 @@ changed build as official Mozilla Firefox.
 ## First acceptance test
 
 Use a fixed X test image recording collection/app version
-`26.1.4280.0.1-dev`, the observed full NT/X commit pins, ABI `19045`, and the full
+`10.0.19045.1-dev`, the observed full NT/X commit pins, ABI `19045`, and the full
 Firefox source revision; any unset value blocks the test. Launch with a clean
 profile, load a controlled HTTP/HTTPS page, verify its known title and rendered
 content, interact with it, open a second tab, and exit cleanly. Require exit code

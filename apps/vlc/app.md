@@ -51,7 +51,7 @@ build.
 ## First acceptance test
 
 Use a fixed X test image recording collection/app version
-`26.1.4280.0.1-dev`, the observed full NT/X commit pins, ABI `19045`, and the full
+`10.0.19045.1-dev`, the observed full NT/X commit pins, ABI `19045`, and the full
 VLC source revision; any unset value blocks the test. Play a bundled
 open-licensed video fixture with known duration and audio; verify visible motion,
 audio output, pause, seek, volume, stop, and clean exit. Require exit code `0` and

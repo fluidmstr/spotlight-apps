@@ -37,7 +37,7 @@ a save succeeded before the image file is flushed.
 ## First acceptance test
 
 Use a fixed X test image and X platform version, recording collection/app version
-`26.1.4280.0.1-dev`, the observed full NT/X commit pins, and ABI `19045`;
+`10.0.19045.1-dev`, the observed full NT/X commit pins, and ABI `19045`;
 unset pins block the test.
 
 1. Create a 64 by 64 canvas, draw a fixed stroke, undo it, and verify the original

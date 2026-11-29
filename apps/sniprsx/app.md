@@ -38,7 +38,7 @@ substitute a blank image for a failed capture.
 ## First acceptance test
 
 Use a fixed X test image and X platform version, recording collection/app version
-`26.1.4280.0.1-dev`, the observed full NT/X commit pins, and ABI `19045`;
+`10.0.19045.1-dev`, the observed full NT/X commit pins, and ABI `19045`;
 unset pins block the test.
 
 1. Capture a deterministic 100 by 50 pixel fixture and record the selected bounds.
