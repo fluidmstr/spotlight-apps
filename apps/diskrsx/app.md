@@ -2,7 +2,7 @@
 id: diskrsx
 name: Disk
 kind: disk-volume-diagnostics
-status: planned
+status: partial
 entry: diskrsx.exe
 source: src/
 license: GPL-2.0-or-later
@@ -16,7 +16,7 @@ upstream: null
 
 A native read-only disk and volume diagnostics tool for Spotlight X.
 
-Owner: `apps` Â· Updated: 2026-11-28
+Owner: `apps` · Updated: 2026-11-29 · App version: `0.1.0` (SemVer)
 
 ## Purpose
 
@@ -38,7 +38,7 @@ or sector writes. A diagnostic failure must not trigger a fallback write path.
 ## First acceptance test
 
 Use a fixed X test image and X platform version, recording collection/app version
-`26.1.4280.0.1-dev`, the observed full NT/X commit pins, and ABI `19045`;
+`26.1.6304.0.1-dev`, the observed full NT/X/PE commit pins, and ABI `19045`;
 unset pins block the test.
 
 1. Query a mounted FAT32 fixture volume and compare identifier, filesystem label,
