@@ -2,7 +2,7 @@
 id: calcrsx
 name: Calculator
 kind: calculator
-status: planned
+status: partial
 entry: calcrsx.exe
 source: src/
 license: GPL-2.0-or-later
@@ -16,7 +16,7 @@ upstream: null
 
 A native keyboard-first calculator for Spotlight X.
 
-Owner: `apps` · Updated: 2026-11-28
+Owner: `apps` · Updated: 2026-11-29 · App version: `0.1.0` (SemVer)
 
 ## Purpose
 
@@ -37,7 +37,7 @@ silently round or coerce invalid input.
 ## First acceptance test
 
 Use a fixed X test image and X platform version, recording collection/app version
-`26.1.4280.0.1-dev`, the observed full NT/X commit pins, and ABI `19045`;
+`26.1.6304.0.1-dev`, the observed full NT/X/PE commit pins, and ABI `19045`;
 unset pins block the test.
 
 1. In English, use only the keyboard to evaluate `(12.5 + 7.5) * 2`; verify `40`.

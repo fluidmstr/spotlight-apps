@@ -2,7 +2,7 @@
 id: settingsrsx
 name: Settings
 kind: control-panel
-status: planned
+status: partial
 entry: settingsrsx.exe
 source: src/
 license: GPL-2.0-or-later
@@ -16,7 +16,7 @@ upstream: null
 
 A native Spotlight control panel for user-visible settings, not a system cleaner.
 
-Owner: `apps` · Updated: 2026-11-28
+Owner: `apps` · Updated: 2026-11-29 · App version: `0.1.0` (SemVer)
 
 ## Purpose
 
@@ -39,7 +39,7 @@ manager. Do not write privileged state without a documented security contract.
 ## First acceptance test
 
 Use a fixed X test image and X platform version, recording collection/app version
-`26.1.4280.0.1-dev`, the observed full NT/X commit pins, and ABI `19045`;
+`26.1.6304.0.1-dev`, the observed full NT/X/PE commit pins, and ABI `19045`;
 unset pins block the test.
 
 1. Launch Settings and select one reversible test setting using only the keyboard.

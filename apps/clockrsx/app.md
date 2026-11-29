@@ -2,7 +2,7 @@
 id: clockrsx
 name: Clock
 kind: clock-calendar-timer
-status: planned
+status: partial
 entry: clockrsx.exe
 source: src/
 license: GPL-2.0-or-later
@@ -16,7 +16,7 @@ upstream: null
 
 A native clock, calendar, and timer for Spotlight X.
 
-Owner: `apps` · Updated: 2026-11-28
+Owner: `apps` · Updated: 2026-11-29 · App version: `0.1.0` (SemVer)
 
 ## Purpose
 
@@ -37,7 +37,7 @@ audio assets. Do not report a timer as complete before its deadline is delivered
 ## First acceptance test
 
 Use a fixed X test image and X platform version, recording collection/app version
-`26.1.4280.0.1-dev`, the observed full NT/X commit pins, and ABI `19045`;
+`26.1.6304.0.1-dev`, the observed full NT/X/PE commit pins, and ABI `19045`;
 unset pins block the test.
 
 1. With the test clock, schedule a two-second timer and advance to the deadline;

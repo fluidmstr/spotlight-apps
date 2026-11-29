@@ -1,0 +1,231 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+module main
+
+struct NameEntry {
+	value u32
+	name  string
+}
+
+const ascii_control_names = ['NULL', 'START OF HEADING', 'START OF TEXT', 'END OF TEXT',
+	'END OF TRANSMISSION', 'ENQUIRY', 'ACKNOWLEDGE', 'BELL', 'BACKSPACE', 'HORIZONTAL TAB',
+	'LINE FEED', 'VERTICAL TAB', 'FORM FEED', 'CARRIAGE RETURN', 'SHIFT OUT', 'SHIFT IN',
+	'DATA LINK ESCAPE', 'DEVICE CONTROL ONE', 'DEVICE CONTROL TWO', 'DEVICE CONTROL THREE',
+	'DEVICE CONTROL FOUR', 'NEGATIVE ACKNOWLEDGE', 'SYNCHRONOUS IDLE', 'END OF TRANSMISSION BLOCK',
+	'CANCEL', 'END OF MEDIUM', 'SUBSTITUTE', 'ESCAPE', 'FILE SEPARATOR', 'GROUP SEPARATOR',
+	'RECORD SEPARATOR', 'UNIT SEPARATOR']!
+const ascii_punctuation_32 = ['SPACE', 'EXCLAMATION MARK', 'QUOTATION MARK', 'NUMBER SIGN',
+	'DOLLAR SIGN', 'PERCENT SIGN', 'AMPERSAND', 'APOSTROPHE', 'LEFT PARENTHESIS', 'RIGHT PARENTHESIS',
+	'ASTERISK', 'PLUS SIGN', 'COMMA', 'HYPHEN-MINUS', 'FULL STOP', 'SOLIDUS']!
+const digit_names = ['ZERO', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE']!
+const ascii_punctuation_58 = ['COLON', 'SEMICOLON', 'LESS-THAN SIGN', 'EQUALS SIGN',
+	'GREATER-THAN SIGN', 'QUESTION MARK', 'COMMERCIAL AT']!
+const ascii_punctuation_91 = ['LEFT SQUARE BRACKET', 'REVERSE SOLIDUS', 'RIGHT SQUARE BRACKET',
+	'CIRCUMFLEX ACCENT', 'LOW LINE', 'GRAVE ACCENT']!
+const ascii_punctuation_123 = ['LEFT CURLY BRACKET', 'VERTICAL LINE', 'RIGHT CURLY BRACKET', 'TILDE']!
+
+const latin1_names = ['NO-BREAK SPACE', 'INVERTED EXCLAMATION MARK', 'CENT SIGN', 'POUND SIGN',
+	'CURRENCY SIGN', 'YEN SIGN', 'BROKEN BAR', 'SECTION SIGN', 'DIAERESIS', 'COPYRIGHT SIGN',
+	'FEMININE ORDINAL INDICATOR', 'LEFT-POINTING DOUBLE ANGLE QUOTATION MARK', 'NOT SIGN',
+	'SOFT HYPHEN', 'REGISTERED SIGN', 'MACRON', 'DEGREE SIGN', 'PLUS-MINUS SIGN', 'SUPERSCRIPT TWO',
+	'SUPERSCRIPT THREE', 'ACUTE ACCENT', 'MICRO SIGN', 'PILCROW SIGN', 'MIDDLE DOT', 'CEDILLA',
+	'SUPERSCRIPT ONE', 'MASCULINE ORDINAL INDICATOR', 'RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK',
+	'VULGAR FRACTION ONE QUARTER', 'VULGAR FRACTION ONE HALF', 'VULGAR FRACTION THREE QUARTERS',
+	'INVERTED QUESTION MARK', 'LATIN CAPITAL LETTER A WITH GRAVE',
+	'LATIN CAPITAL LETTER A WITH ACUTE', 'LATIN CAPITAL LETTER A WITH CIRCUMFLEX',
+	'LATIN CAPITAL LETTER A WITH TILDE', 'LATIN CAPITAL LETTER A WITH DIAERESIS',
+	'LATIN CAPITAL LETTER A WITH RING ABOVE', 'LATIN CAPITAL LETTER AE',
+	'LATIN CAPITAL LETTER C WITH CEDILLA', 'LATIN CAPITAL LETTER E WITH GRAVE',
+	'LATIN CAPITAL LETTER E WITH ACUTE', 'LATIN CAPITAL LETTER E WITH CIRCUMFLEX',
+	'LATIN CAPITAL LETTER E WITH DIAERESIS', 'LATIN CAPITAL LETTER I WITH GRAVE',
+	'LATIN CAPITAL LETTER I WITH ACUTE', 'LATIN CAPITAL LETTER I WITH CIRCUMFLEX',
+	'LATIN CAPITAL LETTER I WITH DIAERESIS', 'LATIN CAPITAL LETTER ETH',
+	'LATIN CAPITAL LETTER N WITH TILDE', 'LATIN CAPITAL LETTER O WITH GRAVE',
+	'LATIN CAPITAL LETTER O WITH ACUTE', 'LATIN CAPITAL LETTER O WITH CIRCUMFLEX',
+	'LATIN CAPITAL LETTER O WITH TILDE', 'LATIN CAPITAL LETTER O WITH DIAERESIS',
+	'MULTIPLICATION SIGN', 'LATIN CAPITAL LETTER O WITH STROKE', 'LATIN CAPITAL LETTER U WITH GRAVE',
+	'LATIN CAPITAL LETTER U WITH ACUTE', 'LATIN CAPITAL LETTER U WITH CIRCUMFLEX',
+	'LATIN CAPITAL LETTER U WITH DIAERESIS', 'LATIN CAPITAL LETTER Y WITH ACUTE',
+	'LATIN CAPITAL LETTER THORN', 'LATIN SMALL LETTER SHARP S', 'LATIN SMALL LETTER A WITH GRAVE',
+	'LATIN SMALL LETTER A WITH ACUTE', 'LATIN SMALL LETTER A WITH CIRCUMFLEX',
+	'LATIN SMALL LETTER A WITH TILDE', 'LATIN SMALL LETTER A WITH DIAERESIS',
+	'LATIN SMALL LETTER A WITH RING ABOVE', 'LATIN SMALL LETTER AE',
+	'LATIN SMALL LETTER C WITH CEDILLA', 'LATIN SMALL LETTER E WITH GRAVE',
+	'LATIN SMALL LETTER E WITH ACUTE', 'LATIN SMALL LETTER E WITH CIRCUMFLEX',
+	'LATIN SMALL LETTER E WITH DIAERESIS', 'LATIN SMALL LETTER I WITH GRAVE',
+	'LATIN SMALL LETTER I WITH ACUTE', 'LATIN SMALL LETTER I WITH CIRCUMFLEX',
+	'LATIN SMALL LETTER I WITH DIAERESIS', 'LATIN SMALL LETTER ETH',
+	'LATIN SMALL LETTER N WITH TILDE', 'LATIN SMALL LETTER O WITH GRAVE',
+	'LATIN SMALL LETTER O WITH ACUTE', 'LATIN SMALL LETTER O WITH CIRCUMFLEX',
+	'LATIN SMALL LETTER O WITH TILDE', 'LATIN SMALL LETTER O WITH DIAERESIS', 'DIVISION SIGN',
+	'LATIN SMALL LETTER O WITH STROKE', 'LATIN SMALL LETTER U WITH GRAVE',
+	'LATIN SMALL LETTER U WITH ACUTE', 'LATIN SMALL LETTER U WITH CIRCUMFLEX',
+	'LATIN SMALL LETTER U WITH DIAERESIS', 'LATIN SMALL LETTER Y WITH ACUTE',
+	'LATIN SMALL LETTER THORN', 'LATIN SMALL LETTER SHARP S']!
+
+const greek_capital_names = ['ALPHA', 'BETA', 'GAMMA', 'DELTA', 'EPSILON', 'ZETA', 'ETA', 'THETA',
+	'IOTA', 'KAPPA', 'LAMBDA', 'MU', 'NU', 'XI', 'OMICRON', 'PI', 'RHO', 'SIGMA', 'TAU', 'UPSILON',
+	'PHI', 'CHI', 'PSI', 'OMEGA']!
+const greek_small_names = ['ALPHA', 'BETA', 'GAMMA', 'DELTA', 'EPSILON', 'ZETA', 'ETA', 'THETA',
+	'IOTA', 'KAPPA', 'LAMBDA', 'MU', 'NU', 'XI', 'OMICRON', 'PI', 'RHO', 'SIGMA', 'FINAL SIGMA',
+	'SIGMA', 'TAU', 'UPSILON', 'PHI', 'CHI', 'PSI', 'OMEGA']!
+
+const cyrillic_russian_names = ['A', 'BE', 'VE', 'GE', 'DE', 'IE', 'ZHE', 'ZE', 'I', 'SHORT I',
+	'KA', 'EL', 'EM', 'EN', 'O', 'PE', 'ER', 'ES', 'TE', 'U', 'EF', 'HA', 'TSE', 'CHE', 'SHA',
+	'SHCHA', 'HARD SIGN', 'YERY', 'SOFT SIGN', 'E', 'YU', 'YA']!
+
+const extra_entries = [
+	NameEntry{0x0386, 'GREEK CAPITAL LETTER ALPHA WITH TONOS'},
+	NameEntry{0x0388, 'GREEK CAPITAL LETTER EPSILON WITH TONOS'},
+	NameEntry{0x0389, 'GREEK CAPITAL LETTER ETA WITH TONOS'},
+	NameEntry{0x038a, 'GREEK CAPITAL LETTER IOTA WITH TONOS'},
+	NameEntry{0x038c, 'GREEK CAPITAL LETTER OMICRON WITH TONOS'},
+	NameEntry{0x038e, 'GREEK CAPITAL LETTER UPSILON WITH DIALYTIKA'},
+	NameEntry{0x0390, 'GREEK SMALL LETTER IOTA WITH DIALYTIKA AND TONOS'},
+	NameEntry{0x03aa, 'GREEK SMALL LETTER IOTA WITH DIALYTIKA'},
+	NameEntry{0x03ab, 'GREEK SMALL LETTER UPSILON WITH DIALYTIKA'},
+	NameEntry{0x03ac, 'GREEK SMALL LETTER ALPHA WITH TONOS'},
+	NameEntry{0x03ad, 'GREEK SMALL LETTER EPSILON WITH TONOS'},
+	NameEntry{0x03ae, 'GREEK SMALL LETTER ETA WITH TONOS'},
+	NameEntry{0x03af, 'GREEK SMALL LETTER IOTA WITH TONOS'},
+	NameEntry{0x03b0, 'GREEK SMALL LETTER UPSILON WITH DIALYTIKA AND TONOS'},
+	NameEntry{0x03ca, 'GREEK SMALL LETTER IOTA WITH DIALYTIKA'},
+	NameEntry{0x03cb, 'GREEK SMALL LETTER UPSILON WITH DIALYTIKA'},
+	NameEntry{0x03cc, 'GREEK SMALL LETTER OMICRON WITH TONOS'},
+	NameEntry{0x03cd, 'GREEK SMALL LETTER UPSILON WITH TONOS'},
+	NameEntry{0x03ce, 'GREEK SMALL LETTER OMEGA WITH TONOS'},
+	NameEntry{0x0401, 'CYRILLIC CAPITAL LETTER IO'},
+	NameEntry{0x0402, 'CYRILLIC CAPITAL LETTER DJE'},
+	NameEntry{0x0403, 'CYRILLIC CAPITAL LETTER GJE'},
+	NameEntry{0x0404, 'CYRILLIC CAPITAL LETTER UKRAINIAN IE'},
+	NameEntry{0x0405, 'CYRILLIC CAPITAL LETTER DZE'},
+	NameEntry{0x0406, 'CYRILLIC CAPITAL LETTER BYELORUSSIAN-UKRAINIAN I'},
+	NameEntry{0x0407, 'CYRILLIC CAPITAL LETTER YI'},
+	NameEntry{0x0408, 'CYRILLIC CAPITAL LETTER JE'},
+	NameEntry{0x0409, 'CYRILLIC CAPITAL LETTER LJE'},
+	NameEntry{0x040a, 'CYRILLIC CAPITAL LETTER NJE'},
+	NameEntry{0x040b, 'CYRILLIC CAPITAL LETTER TSHE'},
+	NameEntry{0x040c, 'CYRILLIC CAPITAL LETTER KJE'},
+	NameEntry{0x040e, 'CYRILLIC CAPITAL LETTER SHORT U'},
+	NameEntry{0x040f, 'CYRILLIC CAPITAL LETTER DZHE'},
+	NameEntry{0x0451, 'CYRILLIC SMALL LETTER IO'},
+	NameEntry{0x0452, 'CYRILLIC SMALL LETTER DJE'},
+	NameEntry{0x0453, 'CYRILLIC SMALL LETTER GJE'},
+	NameEntry{0x0454, 'CYRILLIC SMALL LETTER UKRAINIAN IE'},
+	NameEntry{0x0455, 'CYRILLIC SMALL LETTER DZE'},
+	NameEntry{0x0456, 'CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I'},
+	NameEntry{0x0457, 'CYRILLIC SMALL LETTER YI'},
+	NameEntry{0x0458, 'CYRILLIC SMALL LETTER JE'},
+	NameEntry{0x0459, 'CYRILLIC SMALL LETTER LJE'},
+	NameEntry{0x045a, 'CYRILLIC SMALL LETTER NJE'},
+	NameEntry{0x045b, 'CYRILLIC SMALL LETTER TSHE'},
+	NameEntry{0x045c, 'CYRILLIC SMALL LETTER KJE'},
+	NameEntry{0x045e, 'CYRILLIC SMALL LETTER SHORT U'},
+	NameEntry{0x045f, 'CYRILLIC SMALL LETTER DZHE'},
+	NameEntry{0x0490, 'CYRILLIC CAPITAL LETTER GHE WITH UPTURN'},
+	NameEntry{0x0491, 'CYRILLIC SMALL LETTER GHE WITH UPTURN'},
+]!
+
+fn append_cyrillic_range(mut entries []NameEntry, start u32, names []string, capital bool) {
+	for index, name in names {
+		kind := if capital { 'CAPITAL' } else { 'SMALL' }
+		entries << NameEntry{
+			value: start + u32(index)
+			name:  'CYRILLIC ${kind} LETTER ${name}'
+		}
+	}
+}
+
+// curated_entries builds the bounded ASCII, Latin-1, Greek, and Cyrillic name set.
+fn curated_entries() []NameEntry {
+	mut entries := []NameEntry{}
+	for index, name in ascii_control_names {
+		entries << NameEntry{
+			value: u32(index)
+			name:  name
+		}
+	}
+	for index, name in ascii_punctuation_32 {
+		entries << NameEntry{
+			value: u32(32 + index)
+			name:  name
+		}
+	}
+	for index, name in digit_names {
+		entries << NameEntry{
+			value: u32(48 + index)
+			name:  'DIGIT ${name}'
+		}
+	}
+	for index, name in ascii_punctuation_58 {
+		entries << NameEntry{
+			value: u32(58 + index)
+			name:  name
+		}
+	}
+	for index, character in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.bytes() {
+		entries << NameEntry{
+			value: u32(65 + index)
+			name:  'LATIN CAPITAL LETTER ${character.ascii_str()}'
+		}
+	}
+	for index, name in ascii_punctuation_91 {
+		entries << NameEntry{
+			value: u32(91 + index)
+			name:  name
+		}
+	}
+	for index, character in 'abcdefghijklmnopqrstuvwxyz'.bytes() {
+		entries << NameEntry{
+			value: u32(97 + index)
+			name:  'LATIN SMALL LETTER ${character.ascii_str()}'
+		}
+	}
+	for index, name in ascii_punctuation_123 {
+		entries << NameEntry{
+			value: u32(123 + index)
+			name:  name
+		}
+	}
+	entries << NameEntry{
+		value: 127
+		name:  'DELETE'
+	}
+	for index, name in latin1_names {
+		entries << NameEntry{
+			value: u32(0xa0 + index)
+			name:  name
+		}
+	}
+	mut greek_code := u32(0x0391)
+	for name in greek_capital_names {
+		if greek_code == 0x03a2 {
+			greek_code++
+		}
+		entries << NameEntry{
+			value: greek_code
+			name:  'GREEK CAPITAL LETTER ${name}'
+		}
+		greek_code++
+	}
+	for index, name in greek_small_names {
+		entries << NameEntry{
+			value: u32(0x03b1 + index)
+			name:  'GREEK SMALL LETTER ${name}'
+		}
+	}
+	append_cyrillic_range(mut entries, 0x0410, cyrillic_russian_names, true)
+	append_cyrillic_range(mut entries, 0x0430, cyrillic_russian_names, false)
+	for entry in extra_entries {
+		entries << entry
+	}
+	return entries
+}
+
+fn curated_name(value u32) (string, bool) {
+	for entry in curated_entries() {
+		if entry.value == value {
+			return entry.name, true
+		}
+	}
+	return 'Name unavailable', false
+}
