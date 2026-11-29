@@ -1,0 +1,11 @@
+{
+  "processes": [
+    {"pid": 20, "name": "Worker", "state": "waiting", "working_set_bytes": 2048},
+    {"pid": 3, "name": "System", "state": "running", "virtual_bytes": 4096, "cpu_percent": 0, "thread_count": 1}
+  ],
+  "threads": [
+    {"tid": 102, "pid": 20, "name": "Worker thread", "state": "waiting"},
+    {"tid": 9, "pid": 3, "name": "Main", "state": "running", "cpu_time_ticks": 0},
+    {"tid": 101, "pid": 20, "name": "Worker main", "state": "suspended", "cpu_time_ticks": 42}
+  ]
+}

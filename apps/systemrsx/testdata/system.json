@@ -1,0 +1,18 @@
+{
+  "product_version": "10.0.19045.1-dev",
+  "collection_version": "26.1.4280.0.1-dev",
+  "app_version": "0.1.0",
+  "abi": "windows-x64-19045",
+  "mode": "pe-proof",
+  "nt_commit": "84bd91e7f38c8992bc8904702817a81678b68751",
+  "pe_commit": "cdd5780a207caa4963ca864c2af5afb30e8d6db0",
+  "display_width": 1280,
+  "display_height": 800,
+  "pixel_format": "bgr888",
+  "keyboard_ready": true,
+  "mouse_ready": false,
+  "services": [
+    {"name": "video", "state": "running"},
+    {"name": "input", "state": "stopped"}
+  ]
+}
