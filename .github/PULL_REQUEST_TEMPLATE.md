@@ -7,8 +7,9 @@
 - App / directory:
 - Change type: `feat | fix | refactor | perf | test | docs | build | chore | compat | wine`
 - `app.md` status: `<before>` → `<after>` (or not applicable)
-- Collection version / ABI affected:
-- NT/X or upstream pin changes:
+- App SemVer / collection version / ABI affected:
+- NT/X/PE or upstream pin changes:
+- Target runtime: `host-core | Spotlight PE | Spotlight X`:
 
 ## App contract
 
@@ -16,13 +17,14 @@
 
 - `entry` is the app-relative generated executable such as `findit.exe`:
 - `source` is `src/`:
+- App `VERSION` is SemVer and matches `app.md`:
 - `upstream` is a URL or `null`:
 - Required body sections present: Declaration / Purpose / Non-goals / Dependencies / First acceptance test:
 - Status evidence matches the claimed state:
 
 ## How it was verified
 
-<!-- Exact commands/scenarios, fixed image/version/ABI/pins, expected and observed logs/output/exit codes. For docs-only work, state the checks run. -->
+<!-- Exact commands/scenarios, fixed target image/version/ABI/pins when applicable, expected and observed logs/output/exit codes. Host-core evidence must not be described as PE/X runtime acceptance. For docs-only work, state the checks run. -->
 
 ```text
 <evidence>

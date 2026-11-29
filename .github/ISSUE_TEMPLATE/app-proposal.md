@@ -27,6 +27,7 @@ upstream: <upstream-url-or-null>
 ```
 
 Paths are app-relative. `/.exe` is shorthand for `/<name>.exe`, not a literal filename.
+Implemented apps also propose `apps/<name>/VERSION` as SemVer `MAJOR.MINOR.PATCH` (initially `0.1.0`).
 
 ## Purpose
 
@@ -38,8 +39,10 @@ Paths are app-relative. `/.exe` is shorthand for `/<name>.exe`, not a literal fi
 
 ## Dependencies and platform gates
 
-<!-- Name required X/NT capabilities, libraries, services, data, and whether each exists. Do not assume a gate is implemented. -->
+<!-- Name required PE/X/NT capabilities, libraries, services, data, and whether each exists. Do not assume a gate is implemented. -->
 
+- Target runtime (`host-core | Spotlight PE | Spotlight X`):
+- Spotlight PE capability:
 - Spotlight X capability:
 - Spotlight NT capability:
 - Third-party libraries/modules and licenses:
@@ -48,7 +51,7 @@ Paths are app-relative. `/.exe` is shorthand for `/<name>.exe`, not a literal fi
 
 ## First acceptance test
 
-<!-- Fixed image/version/ABI/NT-X pins, fixtures, exact steps, expected bytes/UI/output/logs/exit code, and negative control. -->
+<!-- Fixed target image, app SemVer, collection version, ABI, applicable NT/X/PE pins, fixtures, exact steps, expected bytes/UI/output/logs/exit code, and negative control. -->
 
 1. Setup:
 2. Steps:

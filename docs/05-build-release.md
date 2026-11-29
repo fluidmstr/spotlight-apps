@@ -1,15 +1,16 @@
 # Build and release policy
 
-Status: draft · date: 2026-11-28 · owner: `release`, `qa`, and app maintainers
+Status: draft · date: 2026-11-29 · owner: `release`, `qa`, and app maintainers
 Related documents: [`01-repository.md`](01-repository.md),
 [`02-app-contract.md`](02-app-contract.md), [`06-licensing.md`](06-licensing.md),
 [`../AGENTS.md`](../AGENTS.md)
 
 ## 1. Current state
 
-The repository has native console-first source for Findit and Textrsx plus planned contracts for
-the remaining catalog. `mk/build.vsh` builds host console binaries and runs their
-tests. No Spotlight X runtime package is verified yet.
+The repository has native host/PE-core source for Findit, Textrsx, and the first PE system-app
+slice, plus planned contracts for the remaining catalog. `mk/build.vsh` builds registered host
+binaries, validates contracts/SemVer, and runs tests. No Spotlight PE or X runtime package is
+verified yet.
 
 Do not invent a build command, download an unpinned upstream revision, or describe a host-side unit
 test as a Spotlight X runtime result.
@@ -19,7 +20,7 @@ test as a Spotlight X runtime result.
 Before any app build:
 
 1. Validate `apps/<name>/app.md` against [`02-app-contract.md`](02-app-contract.md).
-2. Record the collection `VERSION`, ABI, and actual full NT/X commit pins.
+2. Record the collection `VERSION`, app SemVer, ABI, and actual full NT/X/PE commit pins.
 3. For native apps, confirm V is the implementation language and all dependencies have provenance.
 4. For upstream apps, select an immutable full upstream commit and record its repository URL,
    revision, license, and retrieval method.
@@ -44,6 +45,16 @@ runnable claim.
   projects or necessary upstream adapters with recorded provenance and license.
 - The app build must use pinned toolchain versions and document its host prerequisites.
 - Generated outputs go to ignored `build/` and `apps/<name>/<name>.exe`.
+
+### PE-core profile
+
+- PE-core modules use V and deterministic fixtures/snapshots when NT services are not available.
+- A host executable is not a freestanding PE payload. `spotlight-pe` owns bounded-memory adapters,
+  syscall access, `sptdm` surfaces, payload assembly, and image publication.
+- Destructive storage behavior requires exact target confirmation, a journal, backup, and read-back
+  verification. Physical-device and filesystem-format paths remain outside this profile.
+- See [ADR-0001](adr/0001-pe-system-app-profile.md) and
+  [`10-pe-system-apps.md`](10-pe-system-apps.md).
 
 ### Upstream apps
 
@@ -80,13 +91,13 @@ For each build, record:
 - source revisions and hashes;
 - build configuration and command output;
 - generated artifact SHA-256;
-- fixed X image, NT/X commits, and ABI;
+- fixed target PE or X image, app SemVer, collection version, NT/X/PE commits, and ABI;
 - first acceptance test and all required app scenarios;
 - expected and observed logs, output, and exit codes;
 - known unsupported APIs/features and negative-control evidence.
 
 A host build or unit test may support `bootstrap` or `partial`; it does not
-establish `ready`. Status advances follow
+establish PE or X `ready`. Status advances follow
 [`02-app-contract.md`](02-app-contract.md). Missing platform capabilities produce
 `blocked` or an honest error, never a success stub.
 
@@ -97,9 +108,9 @@ A release is blocked until all applicable checks pass:
 - [ ] `VERSION` has the reviewed release value and no `-dev` suffix.
 - [ ] Every included app has a valid `app.md`; no `planned`, `partial`, or
       unresolved `blocked` app is presented as ready.
-- [ ] NT/X pins are actual full commits and name the tested baseline.
+- [ ] NT/X/PE pins applicable to the target are actual full commits and name the tested baseline.
 - [ ] The ABI is Windows 10 x64 22H2 build 19045, unless an accepted NT ADR changed it.
-- [ ] The app runs on the pinned X image and passes its acceptance scenarios.
+- [ ] The app runs on the pinned PE or X image and passes its acceptance scenarios.
 - [ ] Firefox has the required Win32, network, GUI, process/thread, TLS, and certificate behavior.
 - [ ] VLC has the required Win32, GUI, audio/video output, demuxer/decoder, and timing behavior.
 - [ ] No Microsoft binary, leaked source, binary patch, or proprietary DRM is included.
@@ -147,7 +158,22 @@ source and relinking information/materials required by their licenses.
 8. Tag `v<VERSION>` and publish binary, source, notice, and manifest assets together.
 9. Record release evidence and known limitations; do not imply unsupported DRM or media works.
 
-## 9. Change and review rules
+## 9. Host/PE-core commands
+
+```text
+v run mk/build.vsh -- validate
+v run mk/build.vsh -- version
+v run mk/build.vsh -- list
+v run mk/build.vsh -- test-apps
+v run mk/build.vsh -- smoke
+v run mk/build.vsh -- fmt
+v run mk/build.vsh -- all
+```
+
+`mk/apps.txt` is the ordered registry. A new implemented app is added only with `src/`, `app.md`,
+and a SemVer `VERSION`; generated binaries remain under ignored `build/bin/`.
+
+## 10. Change and review rules
 
 - One topic per PR; target no more than 600 lines of meaningful change.
 - Keep app behavior, platform pins, upstream revisions, and release metadata in focused changes.

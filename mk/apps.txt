@@ -1,0 +1,11 @@
+findit
+textrsx
+rsxterm
+systemrsx
+taskrsx
+sppm
+diskrsx
+settingsrsx
+calcrsx
+clockrsx
+charmaprsx

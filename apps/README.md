@@ -1,7 +1,7 @@
 # Spotlight application catalog
 
-Every application is currently **planned**. This catalog links the reviewed `app.md` contracts; it
-does not claim that source, binaries, packages or runtime acceptance exist.
+Each application links its reviewed `app.md` contract. A catalog row is not a runnable claim;
+current status and evidence are recorded in the contract.
 
 ## Core applications
 
@@ -12,26 +12,34 @@ does not claim that source, binaries, packages or runtime acceptance exist.
 | P1 | [Firefox](firefox/app.md) | Preferred unmodified Mozilla Firefox upstream package |
 | P1 | [VLC](vlc/app.md) | Preferred unmodified VideoLAN VLC upstream package |
 
-## Utility applications
+## Spotlight PE system applications
+
+| App | Declaration |
+|---|---|
+| [Rsxterm](rsxterm/app.md) | Bounded PE command console and app-launch intents, not a shell |
+| [Systemrsx](systemrsx/app.md) | System/display/service information viewer |
+| [Taskrsx](taskrsx/app.md) | Read-only process and thread snapshot viewer |
+| [Sppm](sppm/app.md) | Spotlight Partition Manager for inspected/planned file images |
+| [Diskrsx](diskrsx/app.md) | Read-only disk and volume diagnostics |
+| [Settingsrsx](settingsrsx/app.md) | Reversible file-backed settings control panel |
+| [Calcrsx](calcrsx/app.md) | Safe keyboard-first calculator |
+| [Clockrsx](clockrsx/app.md) | Clock, calendar, and testable timer |
+| [Charmaprsx](charmaprsx/app.md) | Unicode character and UTF-8 inspector |
+
+## Later utility applications
 
 | Priority | App | Declaration |
 |---|---|---|
-| P1 | [Settingsrsx](settingsrsx/app.md) | Spotlight built-in settings control panel |
-| P1 | [Taskrsx](taskrsx/app.md) | Spotlight built-in process and performance viewer |
-| P1 | [Rsxterm](rsxterm/app.md) | Spotlight built-in encoding-aware terminal emulator, not a shell |
-| P1 | [Calcrsx](calcrsx/app.md) | Spotlight built-in calculator |
 | P1 | [Sniprsx](sniprsx/app.md) | Spotlight built-in screenshot tool |
 | P2 | [Paintrsx](paintrsx/app.md) | Spotlight built-in simple raster editor |
-| P2 | [Archiver](archiversx/app.md) | Spotlight built-in archive manager |
-| P2 | [Viewrsx](viewrsx/app.md) | Spotlight built-in image viewer |
-| P2 | [Charmaprsx](charmaprsx/app.md) | Spotlight built-in character map |
-| P2 | [Regeditrsx](regeditrsx/app.md) | Spotlight built-in registry editor |
-| P2 | [Diskrsx](diskrsx/app.md) | Spotlight built-in read-only disk diagnostics |
-| P2 | [Clockrsx](clockrsx/app.md) | Spotlight built-in clock, calendar and timer |
-| P2 | [Fontviewrsx](fontviewrsx/app.md) | Spotlight built-in font viewer |
+| P2 | [Archiver](archiversx/app.md) | Spotlight built-in safe archive manager |
+| P2 | [Viewrsx](viewrsx/app.md) | Spotlight built-in read-only image viewer |
+| P2 | [Regeditrsx](regeditrsx/app.md) | Spotlight built-in read-only registry browser |
+| P2 | [Fontviewrsx](fontviewrsx/app.md) | Spotlight built-in font preview and glyph inspector |
 
-The detailed comparison, shared dependencies and phased delivery plan are in
-[`../docs/03-core-apps.md`](../docs/03-core-apps.md),
+The detailed comparison, shared dependencies, PE ownership boundary, and phased delivery plan are
+in [`../docs/03-core-apps.md`](../docs/03-core-apps.md),
 [`../docs/04-utility-apps.md`](../docs/04-utility-apps.md),
-[`../docs/08-roadmap.md`](../docs/08-roadmap.md) and the full
+[`../docs/10-pe-system-apps.md`](../docs/10-pe-system-apps.md),
+[`../docs/08-roadmap.md`](../docs/08-roadmap.md), and the full
 [`../CATALOG.md`](../CATALOG.md).

@@ -1,6 +1,6 @@
 # Licensing, provenance, and trademarks
 
-Status: draft · date: 2026-11-28 · owner: `arch` and `release`
+Status: draft · date: 2026-11-29 · owner: `arch` and `release`
 Related documents: [`../LICENSE`](../LICENSE), [`../NOTICE.md`](../NOTICE.md), [`02-app-contract.md`](02-app-contract.md), [`05-build-release.md`](05-build-release.md)
 
 This document is a project policy summary, not legal advice. Upstream license texts control their
@@ -63,6 +63,8 @@ upgrades VLC's GPL-2.0 license; keep the upstream component and its obligations 
   otherwise. Linking or combining components with different licenses requires review; do not solve it
   by removing notices.
 - Every dependency appears in `app.md`, app-level notices/provenance, and the release SBOM.
+- Host builds currently use the unmodified V 0.5.2 standard library under its MIT license; no V
+  standard-library source is vendored into this repository.
 
 Wine or ReactOS material may be used as a source of knowledge with rewriting and attribution. Copied
 code must preserve applicable license headers and notices. GPL code must not be placed under an

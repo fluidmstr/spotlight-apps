@@ -1,29 +1,21 @@
 # AGENTS.md — Spotlight Apps
 
-Status: draft · date: 2026-11-28 · owner: architect (`arch`, coordination) and app maintainers
+Status: draft · date: 2026-11-29 · owner: architect (`arch`, coordination) and app maintainers
 Related documents: [`README.md`](README.md), [`docs/README.md`](docs/README.md),
 [`docs/02-app-contract.md`](docs/02-app-contract.md),
 [`docs/05-build-release.md`](docs/05-build-release.md),
 [`docs/06-licensing.md`](docs/06-licensing.md)
 
 > Rules for everyone who changes this repository: humans and AI agents.
-> This is the application collection for Spotlight X, not the kernel and not the OS shell.
+> This is the application collection for Spotlight X and Spotlight PE app cores, not the kernel,
+> display server, or OS shell.
 
-## Subagent budget — hard rule
-
-**Hard total maximum: 4 subagents spawned per session, including cancelled or failed subagents.
-Keep at most 3 active subagents at once. When 3 are active, wait for at least one to complete or be
-cancelled before spawning another. Rate limits are not a reason to bypass this budget.**
-
-A completed slot does not reset the per-session total. Keep parallel work inside
-these limits even when a task is urgent or a provider is throttled.
-
-## 0. Scope and boundaries
+## 0. Scope and boundaries:
 
 | In scope | Out of scope |
 |---|---|
 | `apps/<name>/app.md` | Spotlight NT kernel, syscall, boot, drivers, and kernel ABI changes |
-| Native app source in `apps/<name>/src/` | Spotlight X shell, window manager, services, and distribution integration |
+| Native app source and PE-core adapters in `apps/<name>/src/` | Spotlight X/PE shell, window manager, `sptdm`, services, and distribution integration |
 | Upstream adapters, patches, provenance, and acceptance tests | Microsoft binaries, leaked sources, decompiler output, or binary patching |
 | Collection documentation, notices, release metadata | Changing another repository from this working tree |
 
@@ -39,7 +31,7 @@ do not resolve it with a local workaround.
 
 ## 1. Repository state and layout
 
-This repository begins as a documentation-only bootstrap. `apps/` is introduced by the first app PR.
+The repository contains planned contracts and native host/PE-core application sources.
 The canonical layout is:
 
 ```text
@@ -48,6 +40,7 @@ apps/<name>/
 ├─ build/        # generated and Git-ignored
 ├─ upstream/     # fetched cache and Git-ignored
 ├─ src/          # native source, adapters, patches, provenance
+├─ VERSION       # app SemVer MAJOR.MINOR.PATCH for implemented apps
 └─ app.md        # required, reviewed contract
 ```
 
@@ -126,22 +119,22 @@ The detailed rules are in [`docs/06-licensing.md`](docs/06-licensing.md).
 
 ## 6. Version and ABI
 
-`VERSION` is the source of truth. The shared format is `YY.SEMVER.BUILD.0.1[-dev]`:
+`VERSION` is the source of truth. The shared format is Microsoft-style
+`10.0.19045.<REVISION>[-dev]`: `10.0.19045` is the ABI baseline and `REVISION` increments for every
+build. Every new build MUST create a new immutable Git tag `v<version>`; `v run mk/version.v -- tag`
+creates it once and refuses to overwrite an existing tag.
 
-- `YY`: last two digits of the year;
-- `SEMVER`: the API/ABI major line, a single integer;
-- `BUILD`: a four-digit build number in `1000..9999`;
-- `0.1`: fixed minor/patch tail;
-- `-dev`: development suffix, removed for a reviewed release.
-
-Current version: `26.1.4280.0.1-dev`. A release is tagged `v26.1.4280.0.1` without the suffix.
+Current version: `10.0.19045.1-dev`. A reviewed release removes `-dev`; development tags keep it.
+Each implemented app also has an app-relative `VERSION` using stable SemVer `MAJOR.MINOR.PATCH`.
+The first native PE-core slice is `0.1.0`; app SemVer changes do not silently change the collection ABI.
 The ABI baseline is **Windows 10 x64 22H2 build 19045**. An ABI change requires an ADR in
 `spotlight-nt`; this collection follows the resulting baseline.
 
 Platform pins record actual, observed full NT/X commit IDs. The initial observed baseline is:
 
-- Spotlight NT: `f338a64b86afc50711d0cb93a35d56beecbb93d4`
-- Spotlight X: `b3a13c7f57fb0d59c09a53c0a6d8e96befc630ca`
+- Spotlight NT: `84bd91e7f38c8992bc8904702817a81678b68751`
+- Spotlight X: `52218041e087d0b2604e319bfcb0ae15304d6398`
+- Spotlight PE: `d894fae968ed8ab0beae33734d041947871c0521`
 
 These values are checked-out HEADs observed on 2026-11-28, not proof of app
 compatibility. Never invent a hash or copy a stale hash without verifying it.
@@ -226,14 +219,16 @@ Stop and ask when:
 ## 12. Current commands
 
 ```bash
-v run mk/build.vsh -- findit       # host Findit console binary
-v run mk/build.vsh -- textrsx      # host nano-like Textrsx console binary
-v run mk/build.vsh -- test-findit
-v run mk/build.vsh -- test-textrsx
-v run mk/build.vsh -- test-apps
+v run mk/build.vsh -- validate     # contracts, registry, and app SemVer
+v run mk/build.vsh -- version      # collection plus per-app SemVer
+v run mk/build.vsh -- list         # implemented host/PE-core app registry
+v run mk/build.vsh -- findit       # one host app binary
+v run mk/build.vsh -- test-findit  # one host app test suite
+v run mk/build.vsh -- test-apps    # every registered app plus build-tool tests
+v run mk/build.vsh -- smoke        # build all and check help/version CLIs
 v run mk/build.vsh -- fmt
 v run mk/build.vsh -- all
 ```
 
 Generated binaries stay under ignored `build/bin/`. Host console builds are
-`bootstrap`/`partial` evidence only; they are not Spotlight X runtime acceptance.
+`bootstrap`/`partial` evidence only; they are not Spotlight PE or X runtime acceptance.

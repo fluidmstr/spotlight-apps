@@ -1,7 +1,7 @@
 # Application contract (`app.md`)
 
-Status: draft · date: 2026-11-28 · owner: `arch` and app maintainers
-Related documents: [`01-repository.md`](01-repository.md), [`03-core-apps.md`](03-core-apps.md), [`04-utility-apps.md`](04-utility-apps.md), [`06-licensing.md`](06-licensing.md)
+Status: draft · date: 2026-11-29 · owner: `arch` and app maintainers
+Related documents: [`01-repository.md`](01-repository.md), [`03-core-apps.md`](03-core-apps.md), [`04-utility-apps.md`](04-utility-apps.md), [`06-licensing.md`](06-licensing.md), [`10-pe-system-apps.md`](10-pe-system-apps.md)
 
 ## 1. Location and identity
 
@@ -14,6 +14,8 @@ Every app has exactly one contract at `apps/<name>/app.md`.
 - `source` is app-relative `src/`.
 - `upstream` is an upstream URL or `null`.
 - Generated executables, build output, and upstream caches are not tracked.
+- Implemented apps also have an app-relative `VERSION` containing stable SemVer
+  `MAJOR.MINOR.PATCH`; record it in the body without changing the frontmatter schema.
 
 The exact upstream revision, when selected, is recorded in the app's source lock/provenance material
 under `src/`; a moving branch is not a revision.
@@ -139,7 +141,8 @@ A `Role` or `Scope` section may add detail after the required sections, but it d
 
 Every first acceptance test names:
 
-- fixed app version, X image/version, ABI, and NT/X commit pins;
+- fixed app SemVer, collection version, target PE or X image/version, ABI, and applicable
+  NT/X/PE commit pins;
 - exact fixtures and setup;
 - numbered steps;
 - expected UI/file/byte/output behavior;
@@ -156,7 +159,7 @@ Every first acceptance test names:
 | `planned` | Contract and intent only; no implementation claim | Owner, source/license decision, dependencies, and first test are reviewable |
 | `bootstrap` | Source skeleton or pinned upstream acquisition has started | Build entry point and provenance exist; known gaps are explicit |
 | `partial` | Some reproducible behavior passes, but required behavior is missing | Evidence lists passes, failures, and unsupported APIs; no false success |
-| `ready` | Required acceptance scenarios pass on the named platform baseline | Tests, source, notices, and release metadata are complete |
+| `ready` | Required acceptance scenarios pass on the named PE or X platform baseline | Tests, source, notices, and release metadata are complete |
 | `blocked` | A named external capability or decision prevents progress | Blocker, owner, issue/ADR, and next unblock action are recorded |
 
 Statuses describe evidence, not priority. P0/P1/P2 in the roadmap are delivery order only. Never advance
@@ -181,6 +184,7 @@ See [`06-licensing.md`](06-licensing.md).
 Before review or a status change:
 
 - [ ] Path, directory, `id`, and `entry` agree; `entry` is app-relative `<name>.exe`.
+- [ ] Implemented app `VERSION` is valid SemVer and matches the version recorded in `app.md`.
 - [ ] `source` is app-relative `src/`; `upstream` is a URL or `null`.
 - [ ] All nine frontmatter keys exist and values use the documented vocabulary.
 - [ ] A one-line declaration appears first, followed by Purpose, Non-goals, Dependencies, and First

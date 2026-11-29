@@ -1,0 +1,34 @@
+name: host-apps
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    runs-on: windows-latest
+    steps:
+      - name: Check out sources
+        uses: actions/checkout@v4
+
+      - name: Install V 0.5.2
+        uses: vlang/setup-v@v1.7
+        with:
+          version: 0.5.2
+
+      - name: Validate contracts and SemVer
+        run: v run mk/build.vsh -- validate
+
+      - name: Verify formatting
+        run: v run mk/build.vsh -- fmt
+
+      - name: Run host and build-tool tests
+        run: v run mk/build.vsh -- test-apps
+
+      - name: Build and smoke-test every app
+        run: v run mk/build.vsh -- smoke

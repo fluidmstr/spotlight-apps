@@ -1,16 +1,34 @@
 # Roadmap
 
-This roadmap uses pass/fail deliverables rather than readiness percentages. All
-utility applications remain **planned** until their acceptance tests pass. Writing
-a contract does not complete a phase.
+This roadmap uses pass/fail deliverables rather than readiness percentages. The PE system-app
+slice has host/PE-core source, but PE/X runtime acceptance remains separate. Writing a contract or
+passing a host test does not complete a runtime phase.
 
 | Phase | Focus | Exit gate |
 |---|---|---|
-| P0 | Shared contracts and a `textrsx`/Findit slice | Text open/edit/save and Findit navigation pass automated and keyboard checks |
+| PE P0 | Native PE system-app host cores | Contracts/SemVer validate; all host tests pass; storage negative controls leave bytes unchanged |
+| PE runtime | `sptdm` surfaces and fixed-image acceptance | Named apps launch, handle input/cancel, log expected markers, and shut down cleanly on a pinned PE image |
+| P0 | Shared contracts and a `textrsx`/Findit X slice | Text open/edit/save and Findit navigation pass automated and keyboard checks |
 | P1 | Settings, Task Manager, Rsxterm, Calculator, Snip; Firefox/VLC packaging feasibility | Five P1 acceptance tests pass; both compatibility studies reach evidence-backed decisions |
 | P2 | Media, archive, registry, disk, clock, and font tools | Every P2 first acceptance test and its safety checks pass |
 
-## P0 — contracts and text/file slice
+## PE P0 — system-app host cores
+
+Deliver the first installation/recovery utility slice: Findit, Textrsx, Rsxterm, Systemrsx,
+Taskrsx, Sppm, Diskrsx, Settingsrsx, Calcrsx, Clockrsx, and Charmaprsx.
+
+1. Every implemented app has a valid `app.md`, SemVer `VERSION`, build entry, and tests.
+2. Snapshot viewers report unavailable data honestly and expose no fabricated live state.
+3. Rsxterm remains a bounded command surface with structured launch intents, not a shell.
+4. Sppm planning is zero-write; apply is limited to confirmed regular file images and creates a
+   journal plus GPT/MBR backup before writing. Declined/mismatched confirmation changes no bytes.
+5. Settings Cancel and invalid input preserve stored bytes; calculator and Unicode parsers reject
+   malformed input; timer cancellation prevents completion.
+
+**Exit:** `validate`, `test-apps`, `fmt`, and `all` pass. This establishes host `partial` evidence
+only. PE desktop integration and fixed-image acceptance remain the next gate.
+
+## P0 — contracts and text/file X slice
 
 Deliver the manifest, launch, Open/Save, error, accessibility, and localization
 contracts used by all applications. The catalog contains four core contracts and
@@ -25,7 +43,7 @@ Build a thin `textrsx` and Findit slice before the P1 utilities:
    document open and Discard performs no write.
 4. Missing files, denied writes, and canceled saves produce distinct honest states.
 
-**Exit:** all seventeen app manifests validate; Findit navigation works without a pointer; a UTF-8 English/Russian round
+**Exit:** all app manifests validate; Findit navigation works without a pointer; a UTF-8 English/Russian round
 trip preserves content; unsaved-change tests perform the selected action exactly
 once; injected I/O failures never display success.
 
@@ -75,7 +93,8 @@ media data produces an explicit error rather than fabricated output.
 
 | Dependency | Required by | Gate |
 |---|---|---|
-| Spotlight X Win32/GUI | All applications; dialogs, input, focus, DPI, clipboard, accessibility surfaces | Shared controls and keyboard/focus behavior are testable |
+| Spotlight PE `sptdm`/input/file adapters | PE system apps; bounded surfaces, dialogs, input, filesystem | Fixed-image app launch, keyboard/mouse, cancellation, and clean shutdown are testable |
+| Spotlight X Win32/GUI | X applications; dialogs, input, focus, DPI, clipboard, accessibility surfaces | Shared controls and keyboard/focus behavior are testable |
 | Spotlight X network | Firefox/VLC feasibility and any future networked distribution | Artifact retrieval and failure handling are demonstrated; no store is implied |
 | Spotlight X multimedia | Snip, Paint, View, Font View; VLC codec feasibility | Capture, decode, render, and clipboard contracts exist |
 | Findit/file dialogs | Text and every app that opens or saves user files | Shared navigation and cancel semantics pass P0 |
@@ -84,7 +103,7 @@ media data produces an explicit error rather than fabricated output.
 | Spotlight NT volume/filesystem services | Archiver, Disk, Paint, View, Font View | Query and file I/O are reliable; volume writes stay outside Disk |
 | Spotlight NT timer/time services | Clock | Timer creation, cancellation, and deadline delivery are testable |
 
-A phase may be blocked by any required row. Unsupported capabilities must be
+A PE or X phase may be blocked by any required row. Unsupported capabilities must be
 reported as unavailable or disabled; substitutes and invented readiness numbers are
 not acceptable. Dependencies are capability gates, not claims that the underlying
 platform already provides them.

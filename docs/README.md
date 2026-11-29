@@ -1,6 +1,6 @@
 # Spotlight Apps documentation
 
-Status: draft (documentation bootstrap) · date: 2026-11-28 · owner: `arch` and `apps-docs`
+Status: draft (implementation slice) · date: 2026-11-29 · owner: `arch` and `apps-docs`
 Related documents: [`../README.md`](../README.md), [`../AGENTS.md`](../AGENTS.md),
 [`../NOTICE.md`](../NOTICE.md)
 
@@ -10,9 +10,10 @@ licensing, UX, and roadmap rules. Documentation is English. Application readines
 
 ## Current state
 
-The repository has planned contracts plus console-first Findit and Textrsx work. Host
-source/tests do not establish Spotlight X runtime acceptance. Firefox, VLC and the
-remaining utility catalog are still planned.
+The repository has native host/PE-core source for Findit, Textrsx, and the first Spotlight PE
+system-app slice, plus planned contracts for the remaining catalog. Host source/tests do not
+establish Spotlight PE or X runtime acceptance. Firefox, VLC, and the later utility catalog remain
+planned.
 
 No Firefox or VLC compatibility claim is made before Spotlight X has the required Win32/PE, network,
 GUI, and multimedia support and the application passes its reproducible acceptance scenario.
@@ -30,6 +31,8 @@ GUI, and multimedia support and the application passes its reproducible acceptan
 | [`07-ux.md`](07-ux.md) | Shared navigation, keyboard, error, accessibility, and localization rules |
 | [`08-roadmap.md`](08-roadmap.md) | P0/P1/P2 deliverables and platform dependency gates |
 | [`09-rsxterm-and-themes.md`](09-rsxterm-and-themes.md) | Rsxterm, encoding/VT gates, theme tokens, Spotlight X/Neo and custom DE plan |
+| [`10-pe-system-apps.md`](10-pe-system-apps.md) | Spotlight PE system-app profile, boundaries, and evidence ladder |
+| [`adr/0001-pe-system-app-profile.md`](adr/0001-pe-system-app-profile.md) | Accepted dual X/PE app-core ownership and SemVer decision |
 | [`../CATALOG.md`](../CATALOG.md) | Full app, system-app, service, platform and exclusion catalog |
 
 ## App contracts
@@ -53,6 +56,5 @@ body includes a one-line declaration, purpose, non-goals, dependencies, and firs
 4. Submit one focused PR with the
    [`PR template`](../.github/PULL_REQUEST_TEMPLATE.md), test evidence and DCO sign-off.
 
-Use `v run mk/build.vsh -- all` for host console builds and
-`v run mk/build.vsh -- test-apps` for tests. Spotlight X adapters and runtime acceptance remain
-separate work.
+Use `v run mk/build.vsh -- validate` for contract/SemVer checks, `-- all` for registered host builds,
+and `-- test-apps` for tests. Spotlight PE/X adapters and runtime acceptance remain separate work.

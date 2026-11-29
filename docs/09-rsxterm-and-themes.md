@@ -1,6 +1,6 @@
 # Rsxterm and Spotlight theme architecture
 
-Status: **planned** · Date: 2026-11-28 · Owner: `arch`, `apps`, `x-gui`
+Status: **PE host core partial; X terminal planned** · Date: 2026-11-29 · Owner: `arch`, `apps`, `x-gui`
 
 This document plans Rsxterm and the customization layer shared by Spotlight X
 applications and desktop environments. It is a contract and roadmap, not a claim
@@ -18,6 +18,15 @@ that the terminal, compositor, shell or themes already run.
 Rsxterm is an application, not a shell. A theme is data plus platform services,
 not a fork of the window manager. Microsoft and Apple binaries, fonts,
 wallpapers, icons and other copyrighted assets are not shipped.
+
+### 1.1 Spotlight PE command profile
+
+The PE profile is intentionally narrower than the X terminal emulator. It provides a bounded line
+editor, quoted tokenization, safe built-ins, history/output limits, and structured app-launch
+intents for the `sptdm` proof desktop. It does not execute arbitrary commands, create child
+processes, implement a PTY, or claim VT/xterm rendering. Those remain later X/NT capability gates.
+See [`10-pe-system-apps.md`](10-pe-system-apps.md) and the
+[`rsxterm` contract](../apps/rsxterm/app.md).
 
 ## 2. Rsxterm architecture
 

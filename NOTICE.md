@@ -1,6 +1,6 @@
 # NOTICE — Spotlight Apps
 
-Status: draft · date: 2026-11-28 · owner: `release` and `arch`
+Status: draft · date: 2026-11-29 · owner: `release` and `arch`
 Related documents: [`LICENSE](LICENSE), [`README.md`](README.md), [`docs/06-licensing.md`](docs/06-licensing.md), [`docs/05-build-release.md`](docs/05-build-release.md)
 
 ## Project license
@@ -14,9 +14,11 @@ upstream components merely because they are aggregated in this collection.
 
 ## Current contents
 
-As of `26.1.4280.0.1-dev`, this repository contains documentation, repository rules, and metadata only.
+As of `10.0.19045.1-dev`, this repository contains project-authored V host/PE-core sources for
+Findit, Textrsx, and the first Spotlight PE system-app slice, plus documentation and metadata.
 It does **not** bundle Firefox, VLC, Microsoft binaries, proprietary DRM, or other third-party
-executables.
+executables. Host builds use the unmodified MIT-licensed V standard library; generated binaries
+remain ignored and are not release assets in this repository.
 
 There is therefore no third-party binary source offer in this repository at this time. Future releases
 that distribute binaries must add the applicable notices and source materials before publication.
@@ -60,11 +62,14 @@ source and compatibility targets; no endorsement is implied.
 
 ## Target
 
-- Collection version: `26.1.4280.0.1-dev`
+- Collection version: `10.0.19045.1-dev`
+- First native app SemVer line: `0.1.0`
 - ABI target: Windows 10 x64 22H2 build 19045
-- Spotlight NT commit pin: `f338a64b86afc50711d0cb93a35d56beecbb93d4`
-- Spotlight X commit pin: `b3a13c7f57fb0d59c09a53c0a6d8e96befc630ca`
+- Spotlight NT commit pin: `84bd91e7f38c8992bc8904702817a81678b68751`
+- Spotlight X commit pin: `52218041e087d0b2604e319bfcb0ae15304d6398`
+- Spotlight PE commit pin: `d894fae968ed8ab0beae33734d041947871c0521`
 
-Pins are checked-out HEADs observed on 2026-11-28, not proof of application compatibility. Future pin
+Pins are observed `origin/main` commits verified on 2026-11-29, not proof of application
+compatibility. Future pin
 changes must use actual, verified commit IDs in the platform pin registry described in
 [`docs/01-repository.md`](docs/01-repository.md).

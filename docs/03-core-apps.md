@@ -1,11 +1,11 @@
 # Core applications
 
-Status: **documentation-only** · Date: 2026-11-28 · Owner: `apps`
+Status: **native host cores partial; upstream planned** · Date: 2026-11-29 · Owner: `apps`
 
-This document defines the planned contracts for four Spotlight X applications.
-All four have `status: planned`: no source implementation, build, package,
-runtime result, or compatibility claim is established by this documentation.
-P0 and P1 are delivery priorities, not readiness percentages.
+This document defines four core Spotlight X applications. Findit and Textrsx have native host/PE-core
+source and tests; Firefox and VLC remain planned upstream candidates. No PE/X runtime package or
+compatibility claim is established by host evidence. P0 and P1 are delivery priorities, not
+readiness percentages.
 
 ## Comparison
 
@@ -24,8 +24,8 @@ Findit and Textrsx establish the first useful application pair: browse local
 storage, invoke a registered text handler, edit text, and save it back to disk.
 Their contracts deliberately exclude shell and OS-management features.
 
-1. Textrsx's text core can receive host-side byte-fixture tests before X GUI
-   integration; those tests do not constitute a runnable Spotlight application.
+1. Textrsx's text core has host-side byte-fixture tests before PE/X GUI integration; those tests
+   establish host `partial` evidence, not a runnable Spotlight desktop application.
 2. Findit's acceptance requires a writable `X:` volume, directory enumeration,
    launch support, and the shared `.txt`/`.md` association path to Textrsx.
 3. Destructive actions require visible paths and explicit confirmation. Cut is
@@ -75,17 +75,16 @@ For both upstream applications:
   Widevine. VLC's default image publishes a codec/plugin inventory and excludes
   proprietary codec or DRM modules.
 
-## Documentation-only status
+## Current evidence and limits
 
-The change introducing these contracts creates only the four `app.md` files and
-this comparison document. It does **not** add application code, fetch or vendor
-upstream sources, produce binaries, select upstream commit pins, build an image,
-or execute an application. In particular:
+Findit and Textrsx build and test on the host, with app SemVer `0.1.0`. Their PE/X GUI adapters,
+fixed-image acceptance, accessibility checks, and runtime packaging remain incomplete.
 
-- Findit and Textrsx are not yet implemented or accepted.
-- Firefox is not runnable before the required X Win32, network, and GUI support
-  exists and its runtime scenario passes.
-- VLC is not runnable before the required X Win32 and multimedia support exists
-  and its runtime scenario passes.
-- Neither upstream browser nor media player is a system shell; VLC is not a
-  media center.
+Firefox and VLC have contracts only. No upstream source revision is selected, no binary is bundled,
+and no runtime claim is made:
+
+- Firefox is not runnable before the required X Win32, network, and GUI support exists and its
+  runtime scenario passes.
+- VLC is not runnable before the required X Win32 and multimedia support exists and its runtime
+  scenario passes.
+- Neither upstream browser nor media player is a system shell; VLC is not a media center.

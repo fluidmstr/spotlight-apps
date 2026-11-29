@@ -1,31 +1,30 @@
 # Spotlight full application and system catalog
 
-Status: **living catalog** · Date: 2026-11-28 · Owner: `arch`
+Status: **living catalog** · Date: 2026-11-29 · Owner: `arch`
 
-This is the full Spotlight catalog, not only the P0/P1 implementation queue.
-A row is not a runnable claim. Status values are evidence states, not readiness
-percentages.
+This is the full Spotlight catalog, not only the implementation queue. A row is not a runnable
+claim. Status values are evidence states, not readiness percentages.
 
 ## 1. User applications
 
 | Category | App / ID | Replaces or provides | Delivery | Owner | Status | Contract / note |
 |---|---|---|---|---|---|---|
-| File manager | **Findit** (`findit`) | Windows Explorer file workflows; macOS Finder-inspired navigation | Native V | apps | bootstrap | [app.md](apps/findit/app.md); console core in progress, GUI pending |
-| Text editor | **Textrsx** (`textrsx`) | Notepad-class `.txt`/`.md` editing; nano-like console mode | Native V | apps | bootstrap | [app.md](apps/textrsx/app.md); console core in progress, GUI pending |
+| File manager | **Findit** (`findit`) | Windows Explorer file workflows; macOS Finder-inspired navigation | Native V | apps | partial | [app.md](apps/findit/app.md); host core and console tests |
+| Text editor | **Textrsx** (`textrsx`) | Notepad-class `.txt`/`.md` editing; nano-like console mode | Native V | apps | partial | [app.md](apps/textrsx/app.md); host core and console tests |
 | Browser | **Firefox** (`firefox`) | Web browser | Upstream MPL-2.0 | apps | planned | [app.md](apps/firefox/app.md); unmodified upstream preferred |
 | Media player | **VLC** (`vlc`) | Local audio/video playback | Upstream GPL-2.0 + component licenses | apps | planned | [app.md](apps/vlc/app.md); unmodified upstream preferred |
-| Terminal | **Rsxterm** (`rsxterm`) | Windows Terminal / macOS Terminal-inspired terminal | Native V | apps | planned | [app.md](apps/rsxterm/app.md); encoding-aware and themeable |
-| Settings | **Settingsrsx** (`settingsrsx`) | Control Panel and modern Settings | Native V | apps | planned | [app.md](apps/settingsrsx/app.md) |
-| Task manager | **Taskrsx** (`taskrsx`) | Task Manager and Resource Monitor | Native V | apps | planned | [app.md](apps/taskrsx/app.md) |
-| Calculator | **Calcrsx** (`calcrsx`) | Calculator | Native V | apps | planned | [app.md](apps/calcrsx/app.md) |
-| Screenshot | **Sniprsx** (`sniprsx`) | Snipping Tool | Native V | apps | planned | [app.md](apps/sniprsx/app.md) |
+| Terminal | **Rsxterm** (`rsxterm`) | Windows Terminal / macOS Terminal-inspired terminal | Native V | apps | partial | [app.md](apps/rsxterm/app.md); PE bounded host core |
+| Settings | **Settingsrsx** (`settingsrsx`) | Control Panel and modern Settings | Native V | apps | partial | [app.md](apps/settingsrsx/app.md); file-backed core |
+| Task manager | **Taskrsx** (`taskrsx`) | Task Manager and Resource Monitor | Native V | apps | partial | [app.md](apps/taskrsx/app.md); read-only snapshots |
+| Calculator | **Calcrsx** (`calcrsx`) | Calculator | Native V | apps | partial | [app.md](apps/calcrsx/app.md); safe arithmetic core |
+| Screenshot | **Sniprsx** (`sniprsx`) | Snipping Tool | Native V | apps | planned | [app.md](apps/sniprsx/app.md); capture adapter pending |
 | Paint | **Paintrsx** (`paintrsx`) | Simple raster editor, not full Photoshop | Native V | apps | planned | [app.md](apps/paintrsx/app.md) |
 | Archive manager | **Archiver** (`archiversx`) | ZIP/archive browsing and safe extraction | Native V | apps | planned | [app.md](apps/archiversx/app.md) |
 | Image viewer | **Viewrsx** (`viewrsx`) | Photos/image viewer basics | Native V | apps | planned | [app.md](apps/viewrsx/app.md) |
-| Character map | **Charmaprsx** (`charmaprsx`) | Character Map and Unicode inspector | Native V | apps | planned | [app.md](apps/charmaprsx/app.md) |
+| Character map | **Charmaprsx** (`charmaprsx`) | Character Map and Unicode inspector | Native V | apps | partial | [app.md](apps/charmaprsx/app.md); Unicode host core |
 | Registry editor | **Regeditrsx** (`regeditrsx`) | Registry Editor, read-only until hive/security gates pass | Native V | apps | planned | [app.md](apps/regeditrsx/app.md) |
-| Disk diagnostics | **Diskrsx** (`diskrsx`) | Disk Management read-only diagnostics | Native V | apps | planned | [app.md](apps/diskrsx/app.md); no format/partition writes |
-| Clock | **Clockrsx** (`clockrsx`) | Clock, calendar, alarms and timers | Native V | apps | planned | [app.md](apps/clockrsx/app.md) |
+| Disk diagnostics | **Diskrsx** (`diskrsx`) | Disk and volume diagnostics | Native V | apps | partial | [app.md](apps/diskrsx/app.md); read-only host core |
+| Clock | **Clockrsx** (`clockrsx`) | Clock, calendar, alarms and timers | Native V | apps | partial | [app.md](apps/clockrsx/app.md); testable timer core |
 | Font viewer | **Fontviewrsx** (`fontviewrsx`) | Font preview and glyph inspection | Native V | apps | planned | [app.md](apps/fontviewrsx/app.md) |
 | PDF viewer | **Spotpdf** (`spotpdf`) | PDF reading and annotation basics | Native or reviewed upstream | apps | planned | No contract yet; engine/license decision required |
 | Music library | **Spotmusic** (`spotmusic`) | Local music library and playback UI | Native V | apps | planned | May reuse VLC/libVLC after license review |
@@ -36,7 +35,20 @@ percentages.
 | Mail | **Spotmail** (`spotmail`) | Mail client | Native or reviewed upstream | apps | planned | Requires mail protocols, identity and storage contracts |
 | Office viewer | **Spotdocs** (`spotdocs`) | Document/spreadsheet/presentation viewer | Native or reviewed upstream | apps | planned | Format/license feasibility study first |
 
-## 2. System applications and shell surfaces
+## 2. PE system applications
+
+| Component | Provides | Owner | Status | Note |
+|---|---|---|---|---|
+| **Systemrsx** (`systemrsx`) | System, display, and service state snapshot | apps | partial | [app.md](apps/systemrsx/app.md); host/PE core |
+| **Sppm** (`sppm`) | Spotlight Partition Manager | apps + PE | partial | [app.md](apps/sppm/app.md); confirmed file-image writes only |
+| **Device Manager** (`devicersx`) | Read-only hardware inventory | X + NT | planned | Capability and contract pending |
+| **Services Manager** (`svcrsx`) | Service status and controlled start/stop | X + NT | planned | Security/service contracts pending |
+| **Event Log Viewer** (`logrsx`) | Kernel/app/service event logs | X + NT | planned | Persistent log storage pending |
+| **Boot Manager** (`bootrsx`) | Boot configuration inspection | X + NT | planned | UEFI variable contract pending |
+| **Recovery Manager** (`recoveryrsx`) | Recovery environment orchestration | PE | planned | Installer recovery adapter pending |
+| **Network Status** (`netrsx`) | Network status and configuration | X + NT | planned | Network stack pending |
+
+## 3. System applications and shell surfaces
 
 | Component | Provides | Owner | Status | Note |
 |---|---|---|---|---|
@@ -73,7 +85,7 @@ percentages.
 | **Recovery environment** | Spotlight PE console, installer and recovery | PE | bootstrap | Host-tested; payload not launched by kernel yet |
 | **Installer** | Attended/unattended disk installation and rollback | PE | bootstrap | File-backed host path works; physical disk adapter pending |
 
-## 3. System services
+## 4. System services
 
 | Service | Responsibility | Owner | Status | Consumers |
 |---|---|---|---|---|
@@ -85,7 +97,6 @@ percentages.
 | `spotcomp` | Compositor, DPI, transparency and effects | X | not started | Shell, apps |
 | `spottheme` | Theme tokens, packs and hot reload | X | not started | All GUI apps |
 | `spotfont` | Font discovery, fallback and rasterization | X | not started | Textrsx, Rsxterm, GUI |
-| `spotclipboard` | Clipboard history and format conversion | X | not started | Findit, Textrsx, Rsxterm |
 | `spotsearch` | Metadata index and query service | X | not started | Shell, Findit, Spotlight search |
 | `spotnotify` | Notification storage and delivery | X | not started | Shell, apps |
 | `spotaudio` | Audio graph, devices and per-app volume | X + NT | not started | VLC, Spotmusic, settings |
@@ -100,7 +111,7 @@ percentages.
 | `spotsecurity` | Identity, permissions and audit | X + NT | not started | Login, security center |
 | `spotlocale` | Resource loading and locale formatting | X | not started | All localized apps |
 
-## 4. Platform-owned components outside spotlight-apps
+## 5. Platform-owned components outside spotlight-apps
 
 | Component | Repository | Status | Note |
 |---|---|---|---|
@@ -121,7 +132,7 @@ percentages.
 | Application packaging format | X | not started | No app store or package manager planned |
 | Theme/DE extension ABI | X | planned | Must be stable before third-party DEs |
 
-## 5. Explicit exclusions
+## 6. Explicit exclusions
 
 | Item | Decision |
 |---|---|
@@ -133,7 +144,7 @@ percentages.
 | Microsoft/Apple binaries, fonts, wallpapers and icon packs | Excluded; reference use only, clean-room recreation |
 | Fake success stubs | Excluded; missing capabilities return honest errors |
 
-## 6. Catalog maintenance rules
+## 7. Catalog maintenance rules
 
 1. Add a row when an app/service/system surface is proposed.
 2. Add an `app.md` contract before an application moves beyond `planned`.
@@ -141,3 +152,4 @@ percentages.
 4. Move to `partial` only with reproducible behavior evidence.
 5. `ready` requires the named platform acceptance scenario, not just a host build.
 6. Platform-owned components link to their owning repository instead of duplicating specs here.
+7. App SemVer is recorded in `apps/<name>/VERSION` and in the contract body, not in frontmatter.

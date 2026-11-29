@@ -30,6 +30,8 @@ cache/
 *.tmp
 *.temp
 *.log
+*.sppm-journal
+*.sppm-backup
 
 # Downloaded archives and vendor payloads
 *.zip
